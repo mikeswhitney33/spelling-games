@@ -80,7 +80,8 @@ struct ImportListView: View {
                     Button("Cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(addLabel, action: save)
+                    Button("Add", action: save)
+                        .accessibilityLabel(addLabel)
                         .disabled(result.entries.isEmpty)
                 }
                 ToolbarItemGroup(placement: .keyboard) {

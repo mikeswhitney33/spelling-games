@@ -37,10 +37,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.skdaddle.spellit.data.WordData
@@ -115,68 +117,79 @@ fun ImportScreen(
         }
     }
 
+    val count = result.entries.size
     Column(
         Modifier
             .fillMaxSize()
             .background(Palette.Paper)
-            .imePadding()
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+            .imePadding(),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "back", tint = Palette.Ink)
+        Column(
+            Modifier
+                .weight(1f)
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = onBack) {
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "back", tint = Palette.Ink)
+                }
+                Text(
+                    if (bank == null) "Paste or upload a list" else "Add to ${bank.displayName}",
+                    style = headingStyle(24),
+                    color = Palette.Ink,
+                )
+            }
+
+            if (bank == null) {
+                SectionTitle("List name")
+                EditorField(value = name, placeholder = "List name") { name = it }
+            }
+
+            SectionTitle("Words")
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                ChunkyButton(
+                    text = "Paste",
+                    bordered = true,
+                    onClick = {
+                        val pasted = readClipboard(context)
+                        if (pasted.isNullOrBlank()) {
+                            error = "There's no text to paste yet. Copy a list first."
+                        } else {
+                            append(pasted)
+                        }
+                    },
+                )
+                ChunkyButton(text = "Choose a file", bordered = true, onClick = { pickFile.launch(FILE_TYPES) })
+            }
+            WordsField(text) {
+                text = it.take(ListImport.MAX_CHARS)
+                error = null
+            }
+            error?.let {
+                Text(it, style = headingStyle(13, FontWeight.Medium), color = Palette.Coral)
             }
             Text(
-                if (bank == null) "Paste or upload a list" else "Add to ${bank.displayName}",
-                style = headingStyle(24),
-                color = Palette.Ink,
+                "Put each word on its own line, or use commas. To add a hint or a sentence, write: friend, someone you like, My friend is nice. Files can be .txt, .csv or .tsv.",
+                fontSize = 12.sp,
+                color = Palette.MutedInk,
             )
-        }
 
-        if (bank == null) {
-            SectionTitle("List name")
-            EditorField(value = name, placeholder = "List name") { name = it }
-        }
+            for (note in importNotes(result)) {
+                Text(note, fontSize = 13.sp, color = Palette.MutedInk)
+            }
 
-        SectionTitle("Words")
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            ChunkyButton(
-                text = "Paste",
-                bordered = true,
-                onClick = {
-                    val pasted = readClipboard(context)
-                    if (pasted.isNullOrBlank()) {
-                        error = "There's no text to paste yet. Copy a list first."
-                    } else {
-                        append(pasted)
-                    }
-                },
-            )
-            ChunkyButton(text = "Choose a file", bordered = true, onClick = { pickFile.launch(FILE_TYPES) })
+            if (count > 0) {
+                SectionTitle("Ready to add ($count)")
+                for (entry in result.entries) PreviewRow(entry)
+            }
         }
-        WordsField(text) {
-            text = it.take(ListImport.MAX_CHARS)
-            error = null
-        }
-        error?.let {
-            Text(it, style = headingStyle(13, FontWeight.Medium), color = Palette.Coral)
-        }
-        Text(
-            "Put each word on its own line, or use commas. To add a hint or a sentence, write: friend, someone you like, My friend is nice. Files can be .txt, .csv or .tsv.",
-            fontSize = 12.sp,
-            color = Palette.MutedInk,
-        )
-
-        for (note in importNotes(result)) {
-            Text(note, fontSize = 13.sp, color = Palette.MutedInk)
-        }
-
-        val count = result.entries.size
+        // Stays above the keyboard instead of scrolling away with the preview.
         ChunkyButton(
             text = if (count == 1) "Add 1 word" else "Add $count words",
             enabled = count > 0 && !saved,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
             onClick = {
                 saved = true
                 val id = if (bank == null) {
@@ -188,20 +201,21 @@ fun ImportScreen(
                 onImported(id)
             },
         )
-
-        if (count > 0) {
-            SectionTitle("Ready to add ($count)")
-            for (entry in result.entries) PreviewRow(entry)
-        }
     }
 }
 
 @Composable
 private fun WordsField(value: String, onChange: (String) -> Unit) {
+    var field by remember { mutableStateOf(TextFieldValue(value, TextRange(value.length))) }
+    // Text that arrived by paste or file: keep typing after it, not before it.
+    if (field.text != value) field = TextFieldValue(value, TextRange(value.length))
     val shape = RoundedCornerShape(12.dp)
     BasicTextField(
-        value = value,
-        onValueChange = onChange,
+        value = field,
+        onValueChange = {
+            field = it
+            if (it.text != value) onChange(it.text)
+        },
         keyboardOptions = KeyboardOptions(
             capitalization = KeyboardCapitalization.None,
             autoCorrectEnabled = false,
