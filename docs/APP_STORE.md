@@ -39,19 +39,16 @@ Run the unit tests with `xcodebuild test` and the same arguments.
 In Xcode: Product → Archive → Distribute App → App Store Connect. (Or
 `xcodebuild archive` + `xcrun altool`/Transporter if you prefer CLI.)
 
-## App Store metadata suggestions
+## Store listing text
 
-- **Name**: Spellephant: Spelling Words
-- **Subtitle**: Weekly Lists & Tests for Kids
-- **Keywords**: games,sight,homeschool,bee,practice,grade,vocabulary,quiz,learn,school,dictation,homework,1st,2nd
+The name, subtitle, keywords, descriptions and release notes for both stores are
+in [STORE_LISTING.md](STORE_LISTING.md).
+
 - **Renamed from "Spell It!"**: update the existing store records. The bundle
   ID, target names, and `spellit.*` storage keys keep the old name on purpose,
   so existing buyers keep the app and their saved lists.
 - **Category**: Education (primary), Word Games (secondary)
 - **Age rating**: 4+ (no objectionable content)
-- **Description**: lead with the twelve games, four grade bands, the daily
-  challenge with streaks, and — importantly — *no accounts, no ads, no
-  tracking, fully offline*.
 
 ## Kids Category (recommended)
 
@@ -59,11 +56,12 @@ The app is a natural fit for the Kids Category (5 & Under / 6–8 / 9–11):
 
 - ✅ No third-party analytics or advertising SDKs — the app links no
   networking code at all.
-- ✅ No external links, no purchases, no social features.
+- ✅ No external links, no in-app purchases, no social features. The in-app
+  privacy policy is plain text with no tappable links.
 - ✅ No data collection of any kind → App Privacy answer is simply
   **"Data Not Collected."**
-- ✅ COPPA-safe by construction: everything (grade choice, daily streak)
-  lives in `UserDefaults` on the device.
+- ✅ COPPA-safe by construction: everything (grade choice, daily streak,
+  custom and imported word lists) lives in `UserDefaults` on the device.
 
 Opt in under App Store Connect → App Information → Age Rating / Kids
 Category.
