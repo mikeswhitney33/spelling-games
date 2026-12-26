@@ -53,6 +53,7 @@ fun SettingsScreen(
     onBack: () -> Unit,
     onEditBank: (String) -> Unit,
     onImport: () -> Unit,
+    onPrivacy: () -> Unit,
 ) {
     // A rapid double-tap on "New list"/"Duplicate" must not create two banks.
     val lastCreate = remember { androidx.compose.runtime.mutableLongStateOf(0L) }
@@ -104,6 +105,16 @@ fun SettingsScreen(
         for (bank in WordData.builtInBanks) {
             BankRow(bank = bank, store = store, onEditBank = onEditBank, createOnce = createOnce)
         }
+
+        Text(
+            "Privacy policy",
+            style = headingStyle(15, FontWeight.Medium),
+            color = Palette.Ink,
+            modifier = Modifier
+                .clickable(onClick = onPrivacy)
+                .fillMaxWidth()
+                .padding(vertical = 12.dp),
+        )
     }
 }
 
