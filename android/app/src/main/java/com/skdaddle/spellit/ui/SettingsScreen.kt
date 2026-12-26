@@ -19,6 +19,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Icon
@@ -38,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.skdaddle.spellit.data.WordData
 import com.skdaddle.spellit.engine.BankStore
+import com.skdaddle.spellit.engine.sentenceUsesWordOnce
 import com.skdaddle.spellit.model.WordBank
 import com.skdaddle.spellit.model.WordEntry
 
@@ -50,6 +52,7 @@ fun SettingsScreen(
     store: BankStore,
     onBack: () -> Unit,
     onEditBank: (String) -> Unit,
+    onImport: () -> Unit,
 ) {
     // A rapid double-tap on "New list"/"Duplicate" must not create two banks.
     val lastCreate = remember { androidx.compose.runtime.mutableLongStateOf(0L) }
@@ -95,6 +98,7 @@ fun SettingsScreen(
             Icon(Icons.Filled.Add, contentDescription = null, tint = Palette.Ink, modifier = Modifier.size(18.dp))
             Text("New list", style = headingStyle(15, FontWeight.Medium), color = Palette.Ink)
         }
+        ImportRow("Paste or upload a list", onClick = onImport)
 
         SectionTitle("Built-in lists")
         for (bank in WordData.builtInBanks) {
@@ -104,7 +108,21 @@ fun SettingsScreen(
 }
 
 @Composable
-private fun SectionTitle(text: String) {
+private fun ImportRow(text: String, onClick: () -> Unit) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = Modifier
+            .clickable(onClick = onClick)
+            .padding(vertical = 6.dp),
+    ) {
+        Icon(Icons.Filled.ContentPaste, contentDescription = null, tint = Palette.Ink, modifier = Modifier.size(18.dp))
+        Text(text, style = headingStyle(15, FontWeight.Medium), color = Palette.Ink)
+    }
+}
+
+@Composable
+internal fun SectionTitle(text: String) {
     Text(
         text,
         style = headingStyle(13, FontWeight.Medium),
@@ -198,6 +216,7 @@ fun BankEditorScreen(
     store: BankStore,
     bankId: String,
     onBack: () -> Unit,
+    onImport: () -> Unit,
 ) {
     val bank = store.customBanks.firstOrNull { it.id == bankId }
 
@@ -257,6 +276,8 @@ fun BankEditorScreen(
             },
         )
 
+        ImportRow("Paste or upload words", onClick = onImport)
+
         if (bank.entries.size < 6) {
             Text(
                 "Tip: games work best with at least 6–10 words. Hints unlock Mini Crossword and Memory Match; sentences unlock Fix the Sentence.",
@@ -296,7 +317,7 @@ fun BankEditorScreen(
 }
 
 @Composable
-private fun EditorField(
+internal fun EditorField(
     value: String,
     placeholder: String,
     keyboardOptions: androidx.compose.foundation.text.KeyboardOptions =
@@ -359,18 +380,4 @@ private fun addWord(
         bank.id,
     )
     return null
-}
-
-/**
- * Tokenizes exactly like Fix the Sentence, so "well-known" never counts
- * as "well".
- */
-fun sentenceUsesWordOnce(word: String, sentence: String): Boolean {
-    fun isWordChar(c: Char) = c.isLetter() || c == '\''
-    val cores = sentence.split(" ").map { raw ->
-        val prefix = raw.takeWhile { !isWordChar(it) }
-        val suffix = raw.reversed().takeWhile { !isWordChar(it) }.reversed()
-        raw.drop(prefix.length).dropLast(suffix.length)
-    }
-    return cores.count { it.lowercase() == word.lowercase() } == 1
 }

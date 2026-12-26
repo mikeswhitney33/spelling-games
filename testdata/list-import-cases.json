@@ -1,0 +1,590 @@
+[
+  {
+    "name": "one word per line",
+    "text": "friend\nbecause\nschool\n",
+    "existing": [],
+    "entries": [
+      {
+        "word": "friend"
+      },
+      {
+        "word": "because"
+      },
+      {
+        "word": "school"
+      }
+    ],
+    "skipped": [],
+    "droppedSentences": 0
+  },
+  {
+    "name": "Windows line endings and blank lines",
+    "text": "friend\r\n\r\n  because  \r\nschool",
+    "existing": [],
+    "entries": [
+      {
+        "word": "friend"
+      },
+      {
+        "word": "because"
+      },
+      {
+        "word": "school"
+      }
+    ],
+    "skipped": [],
+    "droppedSentences": 0
+  },
+  {
+    "name": "commas",
+    "text": "cat, dog,sun , hop",
+    "existing": [],
+    "entries": [
+      {
+        "word": "cat"
+      },
+      {
+        "word": "dog"
+      },
+      {
+        "word": "sun"
+      },
+      {
+        "word": "hop"
+      }
+    ],
+    "skipped": [],
+    "droppedSentences": 0
+  },
+  {
+    "name": "semicolons",
+    "text": "cat; dog; sun",
+    "existing": [],
+    "entries": [
+      {
+        "word": "cat"
+      },
+      {
+        "word": "dog"
+      },
+      {
+        "word": "sun"
+      }
+    ],
+    "skipped": [],
+    "droppedSentences": 0
+  },
+  {
+    "name": "spaces on one line",
+    "text": "cat dog sun",
+    "existing": [],
+    "entries": [
+      {
+        "word": "cat"
+      },
+      {
+        "word": "dog"
+      },
+      {
+        "word": "sun"
+      }
+    ],
+    "skipped": [],
+    "droppedSentences": 0
+  },
+  {
+    "name": "rows of words separated by spaces",
+    "text": "cat dog sun\nhop run bed",
+    "existing": [],
+    "entries": [
+      {
+        "word": "cat"
+      },
+      {
+        "word": "dog"
+      },
+      {
+        "word": "sun"
+      },
+      {
+        "word": "hop"
+      },
+      {
+        "word": "run"
+      },
+      {
+        "word": "bed"
+      }
+    ],
+    "skipped": [],
+    "droppedSentences": 0
+  },
+  {
+    "name": "numbered lines",
+    "text": "1. cat\n2) dog\n(3) sun\n4 hop\n10. run",
+    "existing": [],
+    "entries": [
+      {
+        "word": "cat"
+      },
+      {
+        "word": "dog"
+      },
+      {
+        "word": "sun"
+      },
+      {
+        "word": "hop"
+      },
+      {
+        "word": "run"
+      }
+    ],
+    "skipped": [],
+    "droppedSentences": 0
+  },
+  {
+    "name": "numbered on one line",
+    "text": "1. cat 2. dog 3. sun",
+    "existing": [],
+    "entries": [
+      {
+        "word": "cat"
+      },
+      {
+        "word": "dog"
+      },
+      {
+        "word": "sun"
+      }
+    ],
+    "skipped": [],
+    "droppedSentences": 0
+  },
+  {
+    "name": "bullets and checkboxes",
+    "text": "- cat\n• dog\n* sun\n☐ hop",
+    "existing": [],
+    "entries": [
+      {
+        "word": "cat"
+      },
+      {
+        "word": "dog"
+      },
+      {
+        "word": "sun"
+      },
+      {
+        "word": "hop"
+      }
+    ],
+    "skipped": [],
+    "droppedSentences": 0
+  },
+  {
+    "name": "capitals and trailing punctuation",
+    "text": "Friend.\nBECAUSE!\n“school”",
+    "existing": [],
+    "entries": [
+      {
+        "word": "friend"
+      },
+      {
+        "word": "because"
+      },
+      {
+        "word": "school"
+      }
+    ],
+    "skipped": [],
+    "droppedSentences": 0
+  },
+  {
+    "name": "title above a list is left out",
+    "text": "Week 5 Spelling Words\nName: ______\nDate: 12/26\ncat\ndog",
+    "existing": [],
+    "entries": [
+      {
+        "word": "cat"
+      },
+      {
+        "word": "dog"
+      }
+    ],
+    "skipped": [
+      {
+        "text": "Week 5 Spelling Words",
+        "reason": "notAWord"
+      },
+      {
+        "text": "Name: ______",
+        "reason": "notAWord"
+      },
+      {
+        "text": "Date: 12/26",
+        "reason": "notAWord"
+      }
+    ],
+    "droppedSentences": 0
+  },
+  {
+    "name": "label before the words",
+    "text": "Spelling words: cat, dog, sun",
+    "existing": [],
+    "entries": [
+      {
+        "word": "cat"
+      },
+      {
+        "word": "dog"
+      },
+      {
+        "word": "sun"
+      }
+    ],
+    "skipped": [],
+    "droppedSentences": 0
+  },
+  {
+    "name": "one-word label before the words",
+    "text": "Words: cat, dog, sun",
+    "existing": [],
+    "entries": [
+      {
+        "word": "cat"
+      },
+      {
+        "word": "dog"
+      },
+      {
+        "word": "sun"
+      }
+    ],
+    "skipped": [],
+    "droppedSentences": 0
+  },
+  {
+    "name": "dash hints",
+    "text": "friend - someone you like\nschool – a place to learn",
+    "existing": [],
+    "entries": [
+      {
+        "word": "friend",
+        "hint": "someone you like"
+      },
+      {
+        "word": "school",
+        "hint": "a place to learn"
+      }
+    ],
+    "skipped": [],
+    "droppedSentences": 0
+  },
+  {
+    "name": "colon hints keep their commas",
+    "text": "friend: a pal, buddy, or chum",
+    "existing": [],
+    "entries": [
+      {
+        "word": "friend",
+        "hint": "a pal, buddy, or chum"
+      }
+    ],
+    "skipped": [],
+    "droppedSentences": 0
+  },
+  {
+    "name": "a sentence after a dash is a sentence, not a hint",
+    "text": "friend - My friend is nice.",
+    "existing": [],
+    "entries": [
+      {
+        "word": "friend",
+        "sentence": "My friend is nice."
+      }
+    ],
+    "skipped": [],
+    "droppedSentences": 0
+  },
+  {
+    "name": "csv with hint and sentence, no header",
+    "text": "friend,someone you like,My friend is nice.\n\"school\",\"a place to learn, with teachers\",\"We walk to school.\"",
+    "existing": [],
+    "entries": [
+      {
+        "word": "friend",
+        "hint": "someone you like",
+        "sentence": "My friend is nice."
+      },
+      {
+        "word": "school",
+        "hint": "a place to learn, with teachers",
+        "sentence": "We walk to school."
+      }
+    ],
+    "skipped": [],
+    "droppedSentences": 0
+  },
+  {
+    "name": "csv with a header in any order",
+    "text": "Sentence,Word,Clue\nMy friend is nice.,friend,a pal\n,school,\n",
+    "existing": [],
+    "entries": [
+      {
+        "word": "friend",
+        "hint": "a pal",
+        "sentence": "My friend is nice."
+      },
+      {
+        "word": "school"
+      }
+    ],
+    "skipped": [],
+    "droppedSentences": 0
+  },
+  {
+    "name": "csv header with a number column",
+    "text": "#,Word\n1,cat\n2,dog",
+    "existing": [],
+    "entries": [
+      {
+        "word": "cat"
+      },
+      {
+        "word": "dog"
+      }
+    ],
+    "skipped": [],
+    "droppedSentences": 0
+  },
+  {
+    "name": "csv sentence that misses its word is dropped",
+    "text": "word,hint,sentence\nfriend,a pal,I like them.",
+    "existing": [],
+    "entries": [
+      {
+        "word": "friend",
+        "hint": "a pal"
+      }
+    ],
+    "skipped": [],
+    "droppedSentences": 1
+  },
+  {
+    "name": "doubled quotes in csv",
+    "text": "word,hint\nhello,\"say \"\"hi\"\" to someone\"",
+    "existing": [],
+    "entries": [
+      {
+        "word": "hello",
+        "hint": "say \"hi\" to someone"
+      }
+    ],
+    "skipped": [],
+    "droppedSentences": 0
+  },
+  {
+    "name": "cells pasted from a spreadsheet",
+    "text": "friend\ta pal\tMy friend is nice.\nschool\ta place to learn",
+    "existing": [],
+    "entries": [
+      {
+        "word": "friend",
+        "hint": "a pal",
+        "sentence": "My friend is nice."
+      },
+      {
+        "word": "school",
+        "hint": "a place to learn"
+      }
+    ],
+    "skipped": [],
+    "droppedSentences": 0
+  },
+  {
+    "name": "two numbered columns from a table",
+    "text": "1\tcat\t11\thop\n2\tdog\t12\trun",
+    "existing": [],
+    "entries": [
+      {
+        "word": "cat"
+      },
+      {
+        "word": "hop"
+      },
+      {
+        "word": "dog"
+      },
+      {
+        "word": "run"
+      }
+    ],
+    "skipped": [],
+    "droppedSentences": 0
+  },
+  {
+    "name": "word columns separated by wide gaps",
+    "text": "cat    dog    sun\nhop    run    bed",
+    "existing": [],
+    "entries": [
+      {
+        "word": "cat"
+      },
+      {
+        "word": "dog"
+      },
+      {
+        "word": "sun"
+      },
+      {
+        "word": "hop"
+      },
+      {
+        "word": "run"
+      },
+      {
+        "word": "bed"
+      }
+    ],
+    "skipped": [],
+    "droppedSentences": 0
+  },
+  {
+    "name": "a phrase in a comma list doesn't become a hint",
+    "text": "dog, ice cream, cat",
+    "existing": [],
+    "entries": [
+      {
+        "word": "dog"
+      },
+      {
+        "word": "cat"
+      }
+    ],
+    "skipped": [
+      {
+        "text": "ice cream",
+        "reason": "notAWord"
+      }
+    ],
+    "droppedSentences": 0
+  },
+  {
+    "name": "words the games can't use",
+    "text": "don't\nwell-known\na\n3rd\ncafé\ncat",
+    "existing": [],
+    "entries": [
+      {
+        "word": "cat"
+      }
+    ],
+    "skipped": [
+      {
+        "text": "don't",
+        "reason": "notAWord"
+      },
+      {
+        "text": "well-known",
+        "reason": "notAWord"
+      },
+      {
+        "text": "a",
+        "reason": "notAWord"
+      },
+      {
+        "text": "3rd",
+        "reason": "notAWord"
+      },
+      {
+        "text": "café",
+        "reason": "notAWord"
+      }
+    ],
+    "droppedSentences": 0
+  },
+  {
+    "name": "blocked words",
+    "text": "cat\nGun",
+    "existing": [],
+    "entries": [
+      {
+        "word": "cat"
+      }
+    ],
+    "skipped": [
+      {
+        "text": "gun",
+        "reason": "notAllowed"
+      }
+    ],
+    "droppedSentences": 0
+  },
+  {
+    "name": "repeats and words already in the list",
+    "text": "cat\nCat\ndog",
+    "existing": [
+      "dog"
+    ],
+    "entries": [
+      {
+        "word": "cat"
+      }
+    ],
+    "skipped": [
+      {
+        "text": "cat",
+        "reason": "duplicate"
+      },
+      {
+        "text": "dog",
+        "reason": "duplicate"
+      }
+    ],
+    "droppedSentences": 0
+  },
+  {
+    "name": "hyphenated word in a sentence doesn't count",
+    "text": "well - The well-known man is well.",
+    "existing": [],
+    "entries": [
+      {
+        "word": "well",
+        "sentence": "The well-known man is well."
+      }
+    ],
+    "skipped": [],
+    "droppedSentences": 0
+  },
+  {
+    "name": "byte order mark and no-break spaces",
+    "text": "﻿cat\n dog ",
+    "existing": [],
+    "entries": [
+      {
+        "word": "cat"
+      },
+      {
+        "word": "dog"
+      }
+    ],
+    "skipped": [],
+    "droppedSentences": 0
+  },
+  {
+    "name": "empty text",
+    "text": " \n\n ",
+    "existing": [],
+    "entries": [],
+    "skipped": [],
+    "droppedSentences": 0
+  },
+  {
+    "name": "only symbols",
+    "text": "---\n***",
+    "existing": [],
+    "entries": [],
+    "skipped": [],
+    "droppedSentences": 0
+  }
+]

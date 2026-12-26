@@ -33,8 +33,9 @@ class spelling list) and every game will draw from it.
 1. Launch the app — the home screen shows all twelve games in a grid.
 2. Tap any game tile to play a round. Level is chosen inside the game and remembered.
 3. Tap the gear icon ("Word lists") in the top-right of the home screen for the word
-   list manager: pick the active list, tap "New list" to create a custom one, or
-   swipe a built-in list to duplicate it as a starting point.
+   list manager: pick the active list, tap "New list" to create a custom one, tap
+   "Paste or upload a list" to paste words or pick a text or CSV file, or swipe a
+   built-in list to duplicate it as a starting point.
 4. Listen & Spell and the "Hear it" buttons speak the word using Apple's on-device
    speech synthesizer — please make sure the device is not on silent/low volume.
 
@@ -54,8 +55,8 @@ exist in the app.
 state is the chosen level, the daily-challenge streak, and any custom word lists the
 user creates, all kept in `UserDefaults` on the device.
 
-**User-generated content.** Custom word lists a parent or teacher types in are stored
-only on that device. Nothing is uploaded, shared between users, or visible to anyone
+**User-generated content.** Custom word lists a parent or teacher types, pastes, or
+loads from a text file they pick are read on the device and stored only there. Nothing is uploaded, shared between users, or visible to anyone
 else, so there is no feed, no messaging, and no reporting/blocking surface to
 demonstrate.
 

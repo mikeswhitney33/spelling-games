@@ -20,6 +20,7 @@ import com.skdaddle.spellit.ui.BankEditorScreen
 import com.skdaddle.spellit.ui.Game
 import com.skdaddle.spellit.ui.GameHost
 import com.skdaddle.spellit.ui.HomeScreen
+import com.skdaddle.spellit.ui.ImportScreen
 import com.skdaddle.spellit.ui.Palette
 import com.skdaddle.spellit.ui.SettingsScreen
 
@@ -69,6 +70,7 @@ private fun SpellItNav(store: BankStore, launchGame: Game?) {
                     store = store,
                     onBack = { nav.popBackStack() },
                     onEditBank = { nav.navigate("settings/edit/$it") { launchSingleTop = true } },
+                    onImport = { nav.navigate("settings/import") { launchSingleTop = true } },
                 )
             }
             composable(
@@ -79,6 +81,32 @@ private fun SpellItNav(store: BankStore, launchGame: Game?) {
                     store = store,
                     bankId = entry.arguments?.getString("bankId") ?: "",
                     onBack = { nav.popBackStack() },
+                    onImport = {
+                        nav.navigate("settings/import?bankId=${entry.arguments?.getString("bankId")}") {
+                            launchSingleTop = true
+                        }
+                    },
+                )
+            }
+            composable(
+                "settings/import?bankId={bankId}",
+                arguments = listOf(
+                    navArgument("bankId") {
+                        type = NavType.StringType
+                        nullable = true
+                    },
+                ),
+            ) { entry ->
+                val bankId = entry.arguments?.getString("bankId")
+                ImportScreen(
+                    store = store,
+                    bankId = bankId,
+                    onBack = { nav.popBackStack() },
+                    onImported = { id ->
+                        nav.popBackStack()
+                        // A new list opens in the editor, like "New list" does.
+                        if (bankId == null) nav.navigate("settings/edit/$id") { launchSingleTop = true }
+                    },
                 )
             }
         }

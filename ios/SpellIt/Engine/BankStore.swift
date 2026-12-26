@@ -92,8 +92,12 @@ final class BankStore {
     }
 
     func addWord(_ entry: WordEntry, to id: String) {
+        addWords([entry], to: id)
+    }
+
+    func addWords(_ entries: [WordEntry], to id: String) {
         guard let index = customBanks.firstIndex(where: { $0.id == id }) else { return }
-        customBanks[index].entries.append(entry)
+        customBanks[index].entries.append(contentsOf: entries)
         persist()
     }
 
