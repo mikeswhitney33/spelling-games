@@ -37,7 +37,7 @@ The app's name, price, store links and support address on the site all come from
 
 ### Privacy policy
 
-The website and both apps show the policy in [lib/privacy-policy.ts](lib/privacy-policy.ts). After changing it, run `npm run generate:privacy` and commit the files it writes for the apps.
+The website and both apps show the policy in [lib/privacy-policy.ts](lib/privacy-policy.ts). After changing it, run `npm run generate:privacy` and commit the files it writes for the apps. The iPhone app's copy leaves out Android and Google, because Apple can reject apps that name other platforms.
 
 ### Deploy
 
