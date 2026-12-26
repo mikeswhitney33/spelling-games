@@ -50,7 +50,8 @@ export default function PrivacyPage() {
       <Section title="The app">
         <p>
           The app has no accounts, ads, in-app purchases, analytics or tracking.
-          It does not send anything to us or to anyone else.
+          It has no internet features of its own, and it does not send us
+          anything.
         </p>
         <p>
           It saves your word lists, chosen level and daily streak on your
