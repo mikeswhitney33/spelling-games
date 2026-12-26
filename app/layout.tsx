@@ -104,9 +104,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="border-t-[3px] border-ink/10 py-8 text-sm text-muted-foreground">
           <div className="mx-auto flex max-w-5xl flex-col gap-4 px-4 sm:px-6">
             <div className="flex flex-wrap gap-x-6 gap-y-2">
-              <a href={SITE.privacyUrl} className={FOOTER_LINK}>
+              <Link href="/privacy/" className={FOOTER_LINK}>
                 Privacy policy
-              </a>
+              </Link>
               <a href={`mailto:${SITE.supportEmail}`} className={FOOTER_LINK}>
                 {SITE.supportEmail}
               </a>

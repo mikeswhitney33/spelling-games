@@ -53,7 +53,7 @@ const PROMISES = [
   },
   {
     title: "No data collected",
-    text: "Word lists and streaks stay on your device.",
+    text: "Word lists and streaks are saved on your device, not sent to us.",
   },
   {
     title: "No Wi-Fi needed",
