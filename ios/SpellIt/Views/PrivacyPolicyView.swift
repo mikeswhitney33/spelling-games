@@ -15,8 +15,13 @@ struct PrivacyPolicyView: View {
                         .padding(.top, 10)
                         .accessibilityAddTraits(.isHeader)
                     ForEach(section.paragraphs, id: \.self) { paragraph in
-                        // A plain string, so the addresses in it are not links.
+                        // An address shrinks to fit its line. Wrapping it would add
+                        // a hyphen that someone could copy as part of it.
+                        let isAddress = !paragraph.contains(" ")
+                        // A plain string, so that addresses are not links.
                         Text(verbatim: paragraph)
+                            .lineLimit(isAddress ? 1 : nil)
+                            .minimumScaleFactor(isAddress ? 0.3 : 1)
                     }
                 }
             }

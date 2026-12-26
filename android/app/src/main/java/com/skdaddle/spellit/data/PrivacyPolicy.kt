@@ -30,10 +30,12 @@ object PrivacyPolicy {
         )),
         Section("Changes to this policy", listOf(
             "If the app or website starts handling information differently, we will update this policy and its date before the change takes effect.",
-            "The latest version is always at spellephant.skdaddle.com/privacy.",
+            "You can always find the latest version at:",
+            "spellephant.skdaddle.com/privacy",
         )),
         Section("Contact", listOf(
-            "Skdaddle LLC, contact@skdaddle.com",
+            "Skdaddle LLC",
+            "contact@skdaddle.com",
         )),
     )
 }

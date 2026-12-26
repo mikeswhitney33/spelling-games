@@ -64,13 +64,17 @@ export function privacyPolicy(place: "website" | "app"): PrivacyPolicy {
           ...(onSite
             ? []
             : [
-                `The latest version is always at ${SITE.url.replace("https://", "")}/privacy.`,
+                "You can always find the latest version at:",
+                `${SITE.url.replace("https://", "")}/privacy`,
               ]),
         ],
       },
       {
         title: "Contact",
-        paragraphs: [`${SITE.company}, ${SITE.supportEmail}`],
+        // The apps put an address on its own line, so it is never broken up.
+        paragraphs: onSite
+          ? [`${SITE.company}, ${SITE.supportEmail}`]
+          : [SITE.company, SITE.supportEmail],
       },
     ],
   };
