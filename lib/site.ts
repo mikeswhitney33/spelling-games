@@ -17,7 +17,6 @@ export const SITE = {
   url: "https://spellephant.skdaddle.com",
   price: "2.99",
   company: "Skdaddle LLC",
-  privacyUrl: "https://skdaddle.com/privacy",
   supportEmail: "contact@skdaddle.com",
 } as const;
 
