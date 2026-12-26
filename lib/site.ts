@@ -1,12 +1,16 @@
 /**
  * Everything about the app that the website states and that may change.
- * To rename the app on the site, change `name`, `storeName` and `logo` here.
+ * To rename the app on the site, change `name` and `logo` here.
  */
 export const SITE = {
-  name: "Spell It!",
-  storeName: "Spell It! Spelling for Kids",
+  name: "Spellephant",
+  /**
+   * The name the stores still show, stated beside the badges so visitors know
+   * they are in the right place. Set to null once the renamed app is live.
+   */
+  currentStoreName: "Spell It!" as string | null,
   /** The header logo: letters drawn as tiles, then plain text. */
-  logo: { tiles: "SPELL", rest: "it!" },
+  logo: { tiles: "SPELL", rest: "ephant" },
   title: "Spelling practice games for kids",
   description:
     "Turn this week's spelling words into short games. Twelve games for kindergarten through middle school, with no ads, accounts or subscription.",

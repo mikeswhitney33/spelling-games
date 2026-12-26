@@ -3,9 +3,11 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-nunito), "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    var(--font-nunito), "Nunito", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, monospace;
-  --font-heading: var(--font-fredoka), "Fredoka", var(--font-nunito), sans-serif;
+  --font-heading:
+    var(--font-fredoka), "Fredoka", var(--font-nunito), sans-serif;
   --color-ink: var(--ink);
   --color-coral: var(--coral);
   --color-coral-soft: var(--coral-soft);
@@ -44,8 +46,8 @@
 
 :root {
   /* Sunny paper-and-crayon palette */
-  --background: oklch(0.988 0.013 92);          /* warm paper */
-  --foreground: oklch(0.34 0.065 255);           /* pencil ink navy */
+  --background: oklch(0.988 0.013 92); /* warm paper */
+  --foreground: oklch(0.34 0.065 255); /* pencil ink navy */
   --ink: oklch(0.34 0.065 255);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.34 0.065 255);
@@ -108,10 +110,28 @@
     user-select: none;
   }
 
-  /* Ruled notebook paper with red margin line */
+  /* Ruled notebook paper, with a red margin line where there is room for it */
   .ruled-paper {
-    background-image:
-      linear-gradient(to right, transparent 3.25rem, var(--coral) 3.25rem, var(--coral) calc(3.25rem + 2px), transparent calc(3.25rem + 2px)),
-      repeating-linear-gradient(to bottom, transparent 0, transparent calc(2.25rem - 1px), oklch(0.87 0.035 240) calc(2.25rem - 1px), oklch(0.87 0.035 240) 2.25rem);
+    --rules: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(2.25rem - 1px),
+      oklch(0.87 0.035 240) calc(2.25rem - 1px),
+      oklch(0.87 0.035 240) 2.25rem
+    );
+    background-image: var(--rules);
+  }
+  @media (width >= 48rem) {
+    .ruled-paper {
+      background-image:
+        linear-gradient(
+          to right,
+          transparent 3.25rem,
+          var(--coral) 3.25rem,
+          var(--coral) calc(3.25rem + 2px),
+          transparent calc(3.25rem + 2px)
+        ),
+        var(--rules);
+    }
   }
 }

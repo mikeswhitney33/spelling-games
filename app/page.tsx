@@ -106,7 +106,8 @@ const FAQS = [
 const JSON_LD = {
   "@context": "https://schema.org",
   "@type": "MobileApplication",
-  name: SITE.storeName,
+  name: SITE.name,
+  ...(SITE.currentStoreName && { alternateName: SITE.currentStoreName }),
   description: SITE.description,
   url: SITE.url,
   applicationCategory: "EducationalApplication",
@@ -253,7 +254,12 @@ export default function Home() {
                 <span
                   className={cn(
                     "rounded-md px-2 py-0.5",
-                    ["bg-coral-soft", "bg-sun-soft", "bg-leaf-soft", "bg-sky-soft"][i],
+                    [
+                      "bg-coral-soft",
+                      "bg-sun-soft",
+                      "bg-leaf-soft",
+                      "bg-sky-soft",
+                    ][i],
                   )}
                 >
                   {band.label}
@@ -293,7 +299,7 @@ export default function Home() {
           <p className="mt-4 text-lg">
             ${SITE.price} once for all {GAMES.length} games.
           </p>
-          <StoreBadges className="mt-8 justify-center" />
+          <StoreBadges className="mt-8" rowClassName="justify-center" />
         </div>
       </section>
     </>

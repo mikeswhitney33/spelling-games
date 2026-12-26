@@ -28,8 +28,16 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     title: `${SITE.name} | ${SITE.title}`,
     description: SITE.description,
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: `${SITE.name} ${SITE.title}`,
+      },
+    ],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", images: ["/og.png"] },
   // Shows Safari's own App Store banner on iPhone and iPad.
   itunes: { appId: APP_STORE_ID },
 };
@@ -80,13 +88,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
             <Link
               href="/"
-              className="flex items-center gap-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 sm:gap-3"
+              className="flex items-center gap-1.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4"
             >
               <Logo />
             </Link>
             <Link
               href="/#get"
-              className="font-heading rounded-full bg-primary px-4 py-2 text-sm font-medium whitespace-nowrap text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+              className="font-heading max-[374px]:hidden rounded-full bg-primary px-4 py-2 text-sm font-medium whitespace-nowrap text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
             >
               Get the app
             </Link>
