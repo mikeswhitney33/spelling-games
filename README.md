@@ -2,7 +2,7 @@
 
 (Formerly Spell It!, which the stores still show.)
 
-Twelve spelling games for kids, from kindergarten through middle school, as native apps for [iPhone and iPad](https://apps.apple.com/us/app/id6805722650) and [Android](https://play.google.com/store/apps/details?id=com.skdaddle.spellit). This repository holds both apps, the word lists they share, and the landing page at [spellit.skdaddle.com](https://spellit.skdaddle.com).
+Twelve spelling games for kids, from kindergarten through middle school, as native apps for [iPhone and iPad](https://apps.apple.com/us/app/id6805722650) and [Android](https://play.google.com/store/apps/details?id=com.skdaddle.spellit). This repository holds both apps, the word lists they share, and the landing page at [spellephant.skdaddle.com](https://spellephant.skdaddle.com).
 
 ## Games
 
