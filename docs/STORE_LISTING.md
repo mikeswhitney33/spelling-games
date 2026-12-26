@@ -1,7 +1,8 @@
 # Spellephant store listing text
 
 Copy-ready text for the App Store and Google Play. Character limits are in
-brackets. Mike has to approve this text before it goes into either store.
+brackets. Mike approved this text on December 26, 2026. When a store listing
+changes, update this file to match.
 
 ## Both stores
 
