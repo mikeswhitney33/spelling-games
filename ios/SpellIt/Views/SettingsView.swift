@@ -42,6 +42,15 @@ struct SettingsView: View {
                         bankRow(bank)
                     }
                 }
+
+                Section {
+                    NavigationLink {
+                        PrivacyPolicyView()
+                    } label: {
+                        Text("Privacy policy")
+                            .font(.heading(15, weight: .medium))
+                    }
+                }
             }
             .navigationTitle("Word lists")
             .navigationBarTitleDisplayMode(.inline)

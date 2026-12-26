@@ -22,6 +22,7 @@ import com.skdaddle.spellit.ui.GameHost
 import com.skdaddle.spellit.ui.HomeScreen
 import com.skdaddle.spellit.ui.ImportScreen
 import com.skdaddle.spellit.ui.Palette
+import com.skdaddle.spellit.ui.PrivacyPolicyScreen
 import com.skdaddle.spellit.ui.SettingsScreen
 
 class MainActivity : ComponentActivity() {
@@ -71,7 +72,11 @@ private fun SpellItNav(store: BankStore, launchGame: Game?) {
                     onBack = { nav.popBackStack() },
                     onEditBank = { nav.navigate("settings/edit/$it") { launchSingleTop = true } },
                     onImport = { nav.navigate("settings/import") { launchSingleTop = true } },
+                    onPrivacy = { nav.navigate("settings/privacy") { launchSingleTop = true } },
                 )
+            }
+            composable("settings/privacy") {
+                PrivacyPolicyScreen(onBack = { nav.popBackStack() })
             }
             composable(
                 "settings/edit/{bankId}",

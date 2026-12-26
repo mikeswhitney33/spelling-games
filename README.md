@@ -35,6 +35,10 @@ npm run build    # write the site to out/
 
 The app's name, price, store links and support address on the site all come from [lib/site.ts](lib/site.ts). Change them there.
 
+### Privacy policy
+
+The website and both apps show the policy in [lib/privacy-policy.ts](lib/privacy-policy.ts). After changing it, run `npm run generate:privacy` and commit the files it writes for the apps.
+
 ### Deploy
 
 The site is hosted on AWS Amplify in `us-east-2`. Merging does not publish it. To publish:

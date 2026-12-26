@@ -37,6 +37,7 @@ fun GameHost(
     var showSettings by remember { mutableStateOf(false) }
     var editingBankId by remember { mutableStateOf<String?>(null) }
     var importing by remember { mutableStateOf(false) }
+    var showPrivacy by remember { mutableStateOf(false) }
     val onManageLists = { showSettings = true }
 
     Box(Modifier.fillMaxSize()) {
@@ -58,6 +59,7 @@ fun GameHost(
         if (showSettings) {
             BackHandler {
                 when {
+                    showPrivacy -> showPrivacy = false
                     importing -> importing = false
                     editingBankId != null -> editingBankId = null
                     else -> showSettings = false
@@ -69,7 +71,9 @@ fun GameHost(
                     .background(Palette.Paper),
             ) {
                 val editing = editingBankId
-                if (importing) {
+                if (showPrivacy) {
+                    PrivacyPolicyScreen(onBack = { showPrivacy = false })
+                } else if (importing) {
                     ImportScreen(
                         store = store,
                         bankId = editing,
@@ -86,6 +90,7 @@ fun GameHost(
                         onBack = { showSettings = false },
                         onEditBank = { editingBankId = it },
                         onImport = { importing = true },
+                        onPrivacy = { showPrivacy = true },
                     )
                 } else {
                     BankEditorScreen(
