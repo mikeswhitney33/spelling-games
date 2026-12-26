@@ -27,7 +27,9 @@ stack; the problem is that repetition without variety loses kids fast. Spellepha
 turns the same 10-word list into twelve different game shapes — sounding out, letter
 order, proofreading, whole-word recall, clue solving — so practice stays interesting.
 Parents and teachers can also build their own word lists (for example, this week's
-class spelling list) and every game will draw from it.
+class spelling list) by typing, pasting, or loading a text file. Seven games work
+with any list of words; clues add Mini Crossword and Memory Match, and sentences add
+Fix the Sentence. Daily Bee and Ending Machine always use the built-in words.
 
 **How to reach the main features.**
 1. Launch the app — the home screen shows all twelve games in a grid.
@@ -123,6 +125,3 @@ content), and permission prompts (none are requested).
       no purchases, no data collection).
 - [ ] **Screenshots.** Guideline 2.3.3 — make sure the App Store screenshots show
       actual gameplay, not just the home/title screen.
-- [ ] **Privacy manifest.** The app has no `PrivacyInfo.xcprivacy`. It uses a
-      required-reason API (`UserDefaults`, reason `CA92.1`). Not what this rejection
-      is about, but cheap to add.
