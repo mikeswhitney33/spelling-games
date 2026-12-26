@@ -1,46 +1,71 @@
 import type { Metadata } from "next";
 import { Fredoka, Nunito } from "next/font/google";
 import Link from "next/link";
+
+import { APP_STORE_ID, SITE } from "@/lib/site";
 import "./globals.css";
 
 const fredoka = Fredoka({
   variable: "--font-fredoka",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["500", "600"],
 });
 
 const nunito = Nunito({
   variable: "--font-nunito",
   subsets: ["latin"],
-  weight: ["400", "600", "700", "800"],
+  weight: ["400", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Spell It! — Spelling Games for Kids",
-  description:
-    "Free spelling games for kids from kindergarten through middle school — grade-level word lists, playful letter tiles, and practice that feels like recess.",
+  metadataBase: new URL(SITE.url),
+  title: `${SITE.name} | ${SITE.title}`,
+  description: SITE.description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: SITE.name,
+    title: `${SITE.name} | ${SITE.title}`,
+    description: SITE.description,
+  },
+  twitter: { card: "summary_large_image" },
+  // Shows Safari's own App Store banner on iPhone and iPad.
+  itunes: { appId: APP_STORE_ID },
 };
 
-function LogoTiles() {
-  const letters = ["S", "P", "E", "L", "L"];
-  const tones = [
-    "bg-coral-soft",
-    "bg-sun-soft",
-    "bg-leaf-soft",
-    "bg-sky-soft",
-    "bg-card",
-  ];
+const LOGO_TONES = [
+  "bg-coral-soft",
+  "bg-sun-soft",
+  "bg-leaf-soft",
+  "bg-sky-soft",
+  "bg-card",
+];
+
+const FOOTER_LINK =
+  "font-semibold underline underline-offset-4 hover:text-foreground";
+
+function Logo() {
   return (
-    <span className="inline-flex items-end gap-1" aria-hidden="true">
-      {letters.map((letter, i) => (
-        <span
-          key={i}
-          className={`tile h-8 w-8 text-base ${tones[i]} ${i % 2 === 1 ? "-rotate-3" : "rotate-2"}`}
-        >
-          {letter}
-        </span>
-      ))}
-    </span>
+    <>
+      <span className="inline-flex items-end gap-1" aria-hidden="true">
+        {[...SITE.logo.tiles].map((letter, i) => (
+          <span
+            key={i}
+            className={`tile h-7 w-7 text-sm sm:h-8 sm:w-8 sm:text-base ${LOGO_TONES[i % LOGO_TONES.length]} ${i % 2 === 1 ? "-rotate-3" : "rotate-2"}`}
+          >
+            {letter}
+          </span>
+        ))}
+      </span>
+      <span
+        className="font-heading text-xl font-semibold tracking-wide"
+        aria-hidden="true"
+      >
+        {SITE.logo.rest}
+      </span>
+      <span className="sr-only">{SITE.name} home</span>
+    </>
   );
 }
 
@@ -48,43 +73,44 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${fredoka.variable} ${nunito.variable} h-full antialiased`}
+      className={`${fredoka.variable} ${nunito.variable} h-full scroll-smooth antialiased motion-reduce:scroll-auto`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="flex min-h-full flex-col">
         <header className="border-b-[3px] border-ink/10">
-          <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
+          <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
             <Link
               href="/"
-              className="flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4"
+              className="flex items-center gap-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 sm:gap-3"
             >
-              <LogoTiles />
-              <span className="font-heading text-xl font-semibold tracking-wide">
-                it!
-              </span>
-              <span className="sr-only">Spell It! home</span>
+              <Logo />
             </Link>
-            <nav className="flex items-center gap-4">
-              <Link
-                href="/#games"
-                className="font-heading text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-              >
-                All games
-              </Link>
-              <Link
-                href="/settings"
-                className="font-heading text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-              >
-                Word lists
-              </Link>
-            </nav>
+            <Link
+              href="/#get"
+              className="font-heading rounded-full bg-primary px-4 py-2 text-sm font-medium whitespace-nowrap text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+            >
+              Get the app
+            </Link>
           </div>
         </header>
         <main className="flex-1">{children}</main>
-        <footer className="border-t-[3px] border-ink/10 py-6">
-          <p className="mx-auto max-w-5xl px-4 text-center text-sm text-muted-foreground sm:px-6">
-            Spell It! is a free practice site for young spellers. No accounts,
-            no ads — just words.
-          </p>
+        <footer className="border-t-[3px] border-ink/10 py-8 text-sm text-muted-foreground">
+          <div className="mx-auto flex max-w-5xl flex-col gap-4 px-4 sm:px-6">
+            <div className="flex flex-wrap gap-x-6 gap-y-2">
+              <a href={SITE.privacyUrl} className={FOOTER_LINK}>
+                Privacy policy
+              </a>
+              <a href={`mailto:${SITE.supportEmail}`} className={FOOTER_LINK}>
+                {SITE.supportEmail}
+              </a>
+            </div>
+            <p>
+              © {new Date().getFullYear()} {SITE.company}. Apple, the Apple
+              Logo, iPhone and iPad are trademarks of Apple Inc., registered in
+              the U.S. and other countries. App Store is a service mark of Apple
+              Inc. Google Play and the Google Play logo are trademarks of Google
+              LLC.
+            </p>
+          </div>
         </footer>
       </body>
     </html>
