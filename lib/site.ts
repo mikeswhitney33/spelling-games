@@ -14,10 +14,9 @@ export const SITE = {
   title: "Spelling practice games for kids",
   description:
     "Turn this week's spelling words into short games. Twelve games for kindergarten through middle school, with no ads, accounts or subscription.",
-  url: "https://spellit.skdaddle.com",
+  url: "https://spellephant.skdaddle.com",
   price: "2.99",
   company: "Skdaddle LLC",
-  privacyUrl: "https://skdaddle.com/privacy",
   supportEmail: "contact@skdaddle.com",
 } as const;
 

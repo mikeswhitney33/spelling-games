@@ -5,6 +5,7 @@ import SwiftUI
 struct SettingsView: View {
     @State private var store = BankStore.shared
     @State private var editingBankId: String?
+    @State private var importing = false
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -28,11 +29,26 @@ struct SettingsView: View {
                         Label("New list", systemImage: "plus")
                             .font(.heading(15, weight: .medium))
                     }
+                    Button {
+                        importing = true
+                    } label: {
+                        Label("Paste or upload a list", systemImage: "doc.on.clipboard")
+                            .font(.heading(15, weight: .medium))
+                    }
                 }
 
                 Section("Built-in lists") {
                     ForEach(WordData.builtInBanks) { bank in
                         bankRow(bank)
+                    }
+                }
+
+                Section {
+                    NavigationLink {
+                        PrivacyPolicyView()
+                    } label: {
+                        Text("Privacy policy")
+                            .font(.heading(15, weight: .medium))
                     }
                 }
             }
@@ -45,6 +61,10 @@ struct SettingsView: View {
             }
             .navigationDestination(item: $editingBankId) { id in
                 BankEditorView(bankId: id)
+            }
+            .sheet(isPresented: $importing) {
+                // A new list opens in the editor, like "New list" does.
+                ImportListView(bank: nil) { editingBankId = $0 }
             }
         }
         .tint(Color.ink)
@@ -113,6 +133,7 @@ struct BankEditorView: View {
     @State private var hint = ""
     @State private var sentence = ""
     @State private var error: String?
+    @State private var importing = false
 
     private var bank: WordBank? {
         store.customBanks.first { $0.id == bankId }
@@ -150,6 +171,15 @@ struct BankEditorView: View {
                             .font(.heading(15, weight: .medium))
                     }
                     .disabled(word.trimmingCharacters(in: .whitespaces).isEmpty)
+                }
+
+                Section {
+                    Button {
+                        importing = true
+                    } label: {
+                        Label("Paste or upload words", systemImage: "doc.on.clipboard")
+                            .font(.heading(15, weight: .medium))
+                    }
                 }
 
                 if bank.entries.count < 6 {
@@ -190,6 +220,9 @@ struct BankEditorView: View {
         }
         .navigationTitle(bank?.displayName ?? "List")
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $importing) {
+            ImportListView(bank: bank)
+        }
     }
 
     private func addWord(to bank: WordBank) {
@@ -225,18 +258,5 @@ struct BankEditorView: View {
         hint = ""
         sentence = ""
         error = nil
-    }
-
-    /// Tokenizes exactly like Fix the Sentence, so "well-known" never counts
-    /// as "well".
-    private func sentenceUsesWordOnce(word: String, sentence: String) -> Bool {
-        let isWordChar: (Character) -> Bool = { $0.isLetter || $0 == "'" }
-        let cores = sentence.split(separator: " ").map { raw -> String in
-            let text = String(raw)
-            let prefix = String(text.prefix { !isWordChar($0) })
-            let suffix = String(text.reversed().prefix { !isWordChar($0) }.reversed())
-            return String(text.dropFirst(prefix.count).dropLast(suffix.count))
-        }
-        return cores.filter { $0.lowercased() == word.lowercased() }.count == 1
     }
 }

@@ -36,6 +36,8 @@ fun GameHost(
 ) {
     var showSettings by remember { mutableStateOf(false) }
     var editingBankId by remember { mutableStateOf<String?>(null) }
+    var importing by remember { mutableStateOf(false) }
+    var showPrivacy by remember { mutableStateOf(false) }
     val onManageLists = { showSettings = true }
 
     Box(Modifier.fillMaxSize()) {
@@ -56,7 +58,12 @@ fun GameHost(
 
         if (showSettings) {
             BackHandler {
-                if (editingBankId != null) editingBankId = null else showSettings = false
+                when {
+                    showPrivacy -> showPrivacy = false
+                    importing -> importing = false
+                    editingBankId != null -> editingBankId = null
+                    else -> showSettings = false
+                }
             }
             Box(
                 Modifier
@@ -64,17 +71,33 @@ fun GameHost(
                     .background(Palette.Paper),
             ) {
                 val editing = editingBankId
-                if (editing == null) {
+                if (showPrivacy) {
+                    PrivacyPolicyScreen(onBack = { showPrivacy = false })
+                } else if (importing) {
+                    ImportScreen(
+                        store = store,
+                        bankId = editing,
+                        onBack = { importing = false },
+                        // A new list opens in the editor, like "New list" does.
+                        onImported = {
+                            editingBankId = it
+                            importing = false
+                        },
+                    )
+                } else if (editing == null) {
                     SettingsScreen(
                         store = store,
                         onBack = { showSettings = false },
                         onEditBank = { editingBankId = it },
+                        onImport = { importing = true },
+                        onPrivacy = { showPrivacy = true },
                     )
                 } else {
                     BankEditorScreen(
                         store = store,
                         bankId = editing,
                         onBack = { editingBankId = null },
+                        onImport = { importing = true },
                     )
                 }
             }

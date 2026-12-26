@@ -25,3 +25,26 @@ targets:
         SWIFT_VERSION: "5.9"
         TARGETED_DEVICE_FAMILY: "1,2"
         CODE_SIGN_STYLE: Automatic
+  SpellItTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - SpellItTests
+    dependencies:
+      - target: SpellIt
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.skdaddle.spellit.tests
+        DEVELOPMENT_TEAM: N888N8Y6N6
+        GENERATE_INFOPLIST_FILE: true
+        SWIFT_VERSION: "5.9"
+        CODE_SIGN_STYLE: Automatic
+schemes:
+  SpellIt:
+    build:
+      targets:
+        SpellIt: all
+        SpellItTests: [test]
+    test:
+      targets:
+        - SpellItTests

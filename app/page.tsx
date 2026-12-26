@@ -53,7 +53,7 @@ const PROMISES = [
   },
   {
     title: "No data collected",
-    text: "Word lists and streaks stay on your device.",
+    text: "Word lists and streaks are saved on your device, not sent to us.",
   },
   {
     title: "No Wi-Fi needed",
@@ -295,6 +295,15 @@ export default function Home() {
 
       <section id="get" className="ruled-paper border-t-[3px] border-ink/10">
         <div className="mx-auto flex max-w-5xl flex-col items-center px-4 py-16 text-center sm:px-6 sm:py-20">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/app-icon.webp"
+            alt=""
+            width={112}
+            height={112}
+            loading="lazy"
+            className="mb-7 rounded-3xl border-[3px] border-ink shadow-[0_5px_0_var(--ink)]"
+          />
           <SectionHeading>Ready before the next spelling test</SectionHeading>
           <p className="mt-4 text-lg">
             ${SITE.price} once for all {GAMES.length} games.

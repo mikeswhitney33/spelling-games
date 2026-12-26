@@ -2,7 +2,7 @@
 
 (Formerly Spell It!, which the stores still show.)
 
-Twelve spelling games for kids, from kindergarten through middle school, as native apps for [iPhone and iPad](https://apps.apple.com/us/app/id6805722650) and [Android](https://play.google.com/store/apps/details?id=com.skdaddle.spellit). This repository holds both apps, the word lists they share, and the landing page at [spellit.skdaddle.com](https://spellit.skdaddle.com).
+Twelve spelling games for kids, from kindergarten through middle school, as native apps for [iPhone and iPad](https://apps.apple.com/us/app/id6805722650) and [Android](https://play.google.com/store/apps/details?id=com.skdaddle.spellit). This repository holds both apps, the word lists they share, and the landing page at [spellephant.skdaddle.com](https://spellephant.skdaddle.com).
 
 ## Games
 
@@ -35,6 +35,10 @@ npm run build    # write the site to out/
 
 The app's name, price, store links and support address on the site all come from [lib/site.ts](lib/site.ts). Change them there.
 
+### Privacy policy
+
+The website and both apps show the policy in [lib/privacy-policy.ts](lib/privacy-policy.ts). After changing it, run `npm run generate:privacy` and commit the files it writes for the apps.
+
 ### Deploy
 
 The site is hosted on AWS Amplify in `us-east-2`. Merging does not publish it. To publish:
@@ -43,6 +47,8 @@ The site is hosted on AWS Amplify in `us-east-2`. Merging does not publish it. T
 aws sso login --profile skdaddle
 scripts/deploy-site.sh
 ```
+
+The Amplify app is named `spellit`. Its missing-page rule sends `/<*>` to `/404.html` with status `404-200`. With `404`, Amplify redirects and answers 200, so missing pages look real to search engines.
 
 ## iOS app
 
@@ -54,6 +60,7 @@ Games draw from **word banks**, selectable in every game and managed under Word 
 
 - **Built-in**: the four grade bands (60 words each, all with hints + sentences) plus Sight Words, Commonly Misspelled, and Animals & Nature collections — 340 words total, in [lib/words.ts](lib/words.ts) and [lib/prefilled-banks.ts](lib/prefilled-banks.ts)
 - **Custom**: parents build their own lists (word required; hint and sentence optional) or duplicate a built-in bank as a starting point. Stored on the device — no accounts
+- **Paste or upload**: paste a list or pick a `.txt`, `.csv` or `.tsv` file. One word per line, commas, numbered lists and spreadsheet columns all work, hints and sentences included. The Swift and Kotlin importers share their test cases in [testdata/list-import-cases.json](testdata/list-import-cases.json)
 - Games adapt: hints unlock Mini Crossword and Memory Match, sentences unlock Fix the Sentence; lists that are too sparse get a friendly pointer to Settings instead of a broken round
 - The Daily Bee and Ending Machine keep the grade-band picker (the daily challenge is a shared global list; the ending machine is rule-based)
 

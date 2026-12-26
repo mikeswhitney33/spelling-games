@@ -9,7 +9,8 @@
     "lint": "eslint",
     "generate:guard": "tsx scripts/generate-real-word-guard.ts",
     "generate:swift": "tsx scripts/generate-swift-data.ts",
-    "generate:kotlin": "tsx scripts/generate-kotlin-data.ts"
+    "generate:kotlin": "tsx scripts/generate-kotlin-data.ts",
+    "generate:privacy": "tsx scripts/generate-privacy-policy.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",

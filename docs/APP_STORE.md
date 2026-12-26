@@ -21,6 +21,8 @@ cd ios && xcodebuild -project SpellIt.xcodeproj -scheme SpellIt \
   -destination 'platform=iOS Simulator,name=iPhone 17' build
 ```
 
+Run the unit tests with `xcodebuild test` and the same arguments.
+
 ## One-time setup before submission
 
 1. **Apple Developer Program** — enroll at developer.apple.com ($99/yr).
