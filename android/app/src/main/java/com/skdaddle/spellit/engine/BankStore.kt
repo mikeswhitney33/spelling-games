@@ -118,11 +118,13 @@ class BankStore private constructor(private val prefs: SharedPreferences) {
         persist()
     }
 
-    fun addWord(entry: WordEntry, bankId: String) {
+    fun addWord(entry: WordEntry, bankId: String) = addWords(listOf(entry), bankId)
+
+    fun addWords(entries: List<WordEntry>, bankId: String) {
         val index = customBanks.indexOfFirst { it.id == bankId }
         if (index < 0) return
         customBanks = customBanks.toMutableList().also {
-            it[index] = it[index].copy(entries = it[index].entries + entry)
+            it[index] = it[index].copy(entries = it[index].entries + entries)
         }
         persist()
     }
