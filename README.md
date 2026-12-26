@@ -44,6 +44,8 @@ aws sso login --profile skdaddle
 scripts/deploy-site.sh
 ```
 
+The Amplify app is named `spellit`. Its missing-page rule sends `/<*>` to `/404.html` with status `404-200`. With `404`, Amplify redirects and answers 200, so missing pages look real to search engines.
+
 ## iOS app
 
 A fully native SwiftUI version of all twelve games lives in [ios/](ios/) — same word lists, same crayon-and-tile design, plus real on-device text-to-speech. Word data is generated from the TypeScript source of truth with `npm run generate:swift`, so the apps can't drift. See [docs/APP_STORE.md](docs/APP_STORE.md) for building, signing, and App Store submission (including Kids Category notes).
