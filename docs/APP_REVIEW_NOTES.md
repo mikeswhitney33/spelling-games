@@ -1,4 +1,4 @@
-# App Review Information — Spell It! (com.skdaddle.spellit)
+# App Review Information — Spellephant (com.skdaddle.spellit)
 
 Paste the "Notes" section below into App Store Connect → App Review Information →
 Notes for every submission. The rest of this file is the working checklist behind it.
@@ -14,7 +14,7 @@ iOS 26.5 SDK, arm64, minimum iOS 17.0, universal (iPhone + iPad).
 no paid content, no subscriptions, and no in-app purchases. Launch the app and every
 feature is immediately available offline.
 
-**What the app is.** Spell It! is a collection of twelve short spelling games for
+**What the app is.** Spellephant is a collection of twelve short spelling games for
 children in kindergarten through middle school: Daily Bee, Word Scramble, Missing
 Letters, Listen & Spell, Spot the Word, Flash Spell, Fix the Sentence, Ending
 Machine, Mini Crossword, Word Search, Memory Match, and Balloon Pop. Every game has
@@ -23,7 +23,7 @@ try after a miss, and a "words to practice" recap.
 
 **Target audience and value.** Children roughly ages 5–13, and the parents and
 teachers who set them up. Spelling practice is usually a worksheet or a flashcard
-stack; the problem is that repetition without variety loses kids fast. Spell It!
+stack; the problem is that repetition without variety loses kids fast. Spellephant
 turns the same 10-word list into twelve different game shapes — sounding out, letter
 order, proofreading, whole-word recall, clue solving — so practice stays interesting.
 Parents and teachers can also build their own word lists (for example, this week's
@@ -88,7 +88,7 @@ are audible; enable microphone-off (system audio only is fine).
 
 Aim for 2–4 minutes covering:
 
-1. **Launch from the home screen** — tap the Spell It! icon, show the app opening
+1. **Launch from the home screen** — tap the Spellephant icon, show the app opening
    cold. (Do not start from an already-running app.)
 2. **Home screen scroll** — the twelve game tiles and the four level cards.
 3. **Word Scramble** — play at least three words, including one wrong answer to show

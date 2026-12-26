@@ -1,6 +1,8 @@
-# Spell It!
+# Spellephant
 
-A collection of free spelling games for kids, from kindergarten through middle school. Built with Next.js (static export), Tailwind CSS, and shadcn/ui — no backend, no accounts, no ads.
+(Formerly Spell It!, which the stores still show.)
+
+Twelve spelling games for kids, from kindergarten through middle school, as native apps for [iPhone and iPad](https://apps.apple.com/us/app/id6805722650) and [Android](https://play.google.com/store/apps/details?id=com.skdaddle.spellit). This repository holds both apps, the word lists they share, and the landing page at [spellit.skdaddle.com](https://spellit.skdaddle.com).
 
 ## Games
 
@@ -21,36 +23,38 @@ A collection of free spelling games for kids, from kindergarten through middle s
 
 Every game has four levels (Grades K–1, 2–3, 4–5, 6+) with word lists mixing early sight words and the words kids most often misspell. Rounds are 10 words with stars, streaks, a second try on misses, and a "words to practice" recap.
 
-## Develop
+## Website
+
+A one-page static site built with Next.js and Tailwind CSS.
 
 ```bash
 npm install
-npm run dev
+npm run dev      # preview
+npm run build    # write the site to out/
 ```
 
-## Build
+The app's name, price, store links and support address on the site all come from [lib/site.ts](lib/site.ts). Change them there.
+
+### Deploy
+
+The site is hosted on AWS Amplify in `us-east-2`. Merging does not publish it. To publish:
 
 ```bash
-npm run build
+aws sso login --profile skdaddle
+scripts/deploy-site.sh
 ```
-
-Outputs a fully static site to `out/`.
-
-## Deploy
-
-Deployed on Vercel — import the repo at [vercel.com/new](https://vercel.com/new) and every push to `main` deploys automatically, zero config. The site is a plain static export (`out/`), so it can also be dropped onto any static host.
 
 ## iOS app
 
-A fully native SwiftUI version of all twelve games lives in [ios/](ios/) — same word lists, same crayon-and-tile design, plus real on-device text-to-speech. Word data is generated from the TypeScript source of truth with `npm run generate:swift`, so the app and site can't drift. See [docs/APP_STORE.md](docs/APP_STORE.md) for building, signing, and App Store submission (including Kids Category notes).
+A fully native SwiftUI version of all twelve games lives in [ios/](ios/) — same word lists, same crayon-and-tile design, plus real on-device text-to-speech. Word data is generated from the TypeScript source of truth with `npm run generate:swift`, so the apps can't drift. See [docs/APP_STORE.md](docs/APP_STORE.md) for building, signing, and App Store submission (including Kids Category notes).
 
 ## Word lists & custom banks
 
-Games draw from **word banks**, selectable in every game and managed at `/settings`:
+Games draw from **word banks**, selectable in every game and managed under Word lists in the app:
 
 - **Built-in**: the four grade bands (60 words each, all with hints + sentences) plus Sight Words, Commonly Misspelled, and Animals & Nature collections — 340 words total, in [lib/words.ts](lib/words.ts) and [lib/prefilled-banks.ts](lib/prefilled-banks.ts)
-- **Custom**: parents build their own lists (word required; hint and sentence optional) or duplicate a built-in bank as a starting point. Stored in localStorage — no accounts
-- **Paste or upload** (iOS and Android): paste a list or pick a `.txt`, `.csv` or `.tsv` file. One word per line, commas, numbered lists and spreadsheet columns all work, hints and sentences included. The Swift and Kotlin importers share their test cases in [testdata/list-import-cases.json](testdata/list-import-cases.json)
+- **Custom**: parents build their own lists (word required; hint and sentence optional) or duplicate a built-in bank as a starting point. Stored on the device — no accounts
+- **Paste or upload**: paste a list or pick a `.txt`, `.csv` or `.tsv` file. One word per line, commas, numbered lists and spreadsheet columns all work, hints and sentences included. The Swift and Kotlin importers share their test cases in [testdata/list-import-cases.json](testdata/list-import-cases.json)
 - Games adapt: hints unlock Mini Crossword and Memory Match, sentences unlock Fix the Sentence; lists that are too sparse get a friendly pointer to Settings instead of a broken round
 - The Daily Bee and Ending Machine keep the grade-band picker (the daily challenge is a shared global list; the ending machine is rule-based)
 
