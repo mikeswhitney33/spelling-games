@@ -14,35 +14,50 @@ export interface PrivacyPolicy {
 /**
  * The privacy policy, shared by the website and both apps. After changing it,
  * change `updated` too and run `npm run generate:privacy` for the apps.
+ *
+ * The iPhone app's copy leaves out Android and Google, because App Review can
+ * reject an app that names other platforms (guideline 2.3.10).
  */
-export function privacyPolicy(place: "website" | "app"): PrivacyPolicy {
+export function privacyPolicy(
+  place: "website" | "iphone" | "android",
+): PrivacyPolicy {
   const onSite = place === "website";
+  const onIphone = place === "iphone";
+  const devices = onIphone ? "iPhone and iPad" : "iPhone, iPad and Android";
   const website = onSite ? "this website" : "our website";
   const page = onSite ? "page" : "policy";
   return {
     updated: "December 26, 2026",
-    intro: `${SITE.name} does not collect any personal information from children, parents or teachers. This policy covers the ${SITE.name} app for iPhone, iPad and Android, which was previously called Spell It!, and ${website}. Both are made by ${SITE.company}.`,
+    intro: `${SITE.name} does not collect any personal information from children, parents or teachers. This policy covers the ${SITE.name} app for ${devices}, which was previously called Spell It!, and ${website}. Both are made by ${SITE.company}.`,
     sections: [
       {
         title: "The app",
         paragraphs: [
           "The app has no accounts, ads, in-app purchases, analytics or tracking. It has no internet features of its own, and it does not send us anything.",
           "It saves your word lists, chosen level and daily streak on your device, so that they are there next time. If you paste or upload a word list, the app reads it on your device and saves only the words, clues and sentences you add. Deleting the app deletes what it saved on that device.",
-          "If you back up your device, for example to iCloud or your Google account, the backup may include what the app saved. Apple or Google keeps that backup for you, and we cannot see it.",
-          "Words are read aloud by your device’s own speech feature. On some Android devices, that feature may use the internet, depending on the speech service and voice chosen in your device’s settings. We do not receive anything from it.",
+          onIphone
+            ? "If you back up your device, for example to iCloud, the backup may include what the app saved. Apple keeps iCloud backups for you, and we cannot see any of your backups."
+            : "If you back up your device, for example to iCloud or your Google account, the backup may include what the app saved. Apple or Google keeps that backup for you, and we cannot see it.",
+          onIphone
+            ? "Words are read aloud by your device’s own speech feature. We do not receive anything from it."
+            : "Words are read aloud by your device’s own speech feature. On some Android devices, that feature may use the internet, depending on the speech service and voice chosen in your device’s settings. We do not receive anything from it.",
         ],
       },
       {
-        title: "The app stores",
+        title: onIphone ? "The App Store" : "The app stores",
         paragraphs: [
-          "Apple and Google handle your purchase under their own privacy policies. They give us sales totals and general statistics, such as how many people viewed the app’s page. If you have agreed to share diagnostics with app developers, they may also send us crash reports. We do not use any of this to identify you.",
+          onIphone
+            ? "Apple handles your purchase under its own privacy policy. It gives us sales totals and general statistics, such as how many people viewed the app’s page. If you have agreed to share diagnostics with app developers, it may also send us crash reports. We do not use any of this to identify you."
+            : "Apple and Google handle your purchase under their own privacy policies. They give us sales totals and general statistics, such as how many people viewed the app’s page. If you have agreed to share diagnostics with app developers, they may also send us crash reports. We do not use any of this to identify you.",
         ],
       },
       {
         title: onSite ? "This website" : "Our website",
         paragraphs: [
           `${onSite ? "This" : "Our"} website sets no cookies and has no analytics or ads. Our hosting provider, Amazon Web Services, may log standard details of each visit, such as the IP address, the time and the page requested. These are used to keep the site secure and working, and we do not use them to identify visitors.`,
-          `The Google Play link ${onSite ? "" : "there "}tells Google that you came from ${onSite ? "this" : "our"} website, so we can see how many installs the site leads to in total.`,
+          onIphone
+            ? "One of the app store links there tells the store that you came from our website, so we can see how many installs the site leads to in total."
+            : `The Google Play link ${onSite ? "" : "there "}tells Google that you came from ${onSite ? "this" : "our"} website, so we can see how many installs the site leads to in total.`,
         ],
       },
       {
