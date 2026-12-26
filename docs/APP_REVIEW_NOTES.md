@@ -118,7 +118,7 @@ content), and permission prompts (none are requested).
       App Review will run it on an iPad. Test on a physical iPad and add the model +
       iPadOS version to the notes above, or drop iPad support from the target.
 - [ ] **Privacy policy URL.** Set it to https://spellephant.skdaddle.com/privacy/ in App
-      Store Connect. The app shows the same policy as text under Word lists →
+      Store Connect. The app shows the policy as text, without naming other platforms, under Word lists →
       Privacy policy. Both come from `lib/privacy-policy.ts`.
 - [ ] **Kids Category.** Confirm whether it is enabled in App Store Connect. The app
       already satisfies its rules (no third-party analytics/ads, no external links,
