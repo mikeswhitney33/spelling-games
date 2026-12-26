@@ -70,7 +70,7 @@ Category.
   "fake spelling" — see `scripts/generate-real-word-guard.ts` in the repo.
 - Speech is Apple's on-device `AVSpeechSynthesizer`; no audio is recorded.
 
-## Keeping app + website in sync
+## Keeping the apps in sync
 
 Word lists, sentences, ending tasks, and both safety lists are generated
 into `ios/SpellIt/Generated/WordData.swift` from the TypeScript sources.
