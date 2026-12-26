@@ -10,6 +10,7 @@
 		022E845E63C87F083A873E66 /* SpotWordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5AFB68F357F8F020B73F295 /* SpotWordView.swift */; };
 		0407E1BAC686CA299361842C /* WordSearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8E12795B46CAFB8DD0075A1 /* WordSearchView.swift */; };
 		052BE9A535ACD1F9E2D2FE21 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6373BE6F308575B3E637CF9B /* DesignSystem.swift */; };
+		20DDFD4B8720F23B174BF95B /* ListImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E087990DE66DE15BFD3F17 /* ListImport.swift */; };
 		3F35C2A05D7D8BBF9DB68FA1 /* BankStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E634329A82F8ED38AB2D12C8 /* BankStore.swift */; };
 		430BA0D7014A0C3B6A19D5C2 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B5CB2E394C8F2449FB011A7 /* SettingsView.swift */; };
 		449DA5B357721A66801A0D1F /* ListenSpellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 579365AB61CD0FB139AA5269 /* ListenSpellView.swift */; };
@@ -21,8 +22,10 @@
 		6A06143B0812153E90712F7D /* WordScrambleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2712D35A9A9B1A8EE39A6C48 /* WordScrambleView.swift */; };
 		6FDDA8E74CAE6D6A707CF847 /* RoundEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = D62ADD40DB4FAB20858376E3 /* RoundEngine.swift */; };
 		71957D6E2D198A1ADEA3389D /* BankPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9E1CA1932E9CB12294BE58 /* BankPickerView.swift */; };
+		77848ED303943945F51BD374 /* ImportListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DFFC484067A40234BB4A196 /* ImportListView.swift */; };
 		808287C058AFCF2BC027A4F5 /* SpellingField.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF830B535345DF51368BBA70 /* SpellingField.swift */; };
 		8794D69AB7C255086DED341F /* MissingLettersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF3B1D254E0A44EB2A91F7D1 /* MissingLettersView.swift */; };
+		93CB21D53A69C6C554C2E526 /* ListImportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94094221538CE09B917C4875 /* ListImportTests.swift */; };
 		93F70470AEEFF318C1AB9A0B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 095345C544894A3BE37679A4 /* Assets.xcassets */; };
 		AA03287BB473D70D4C6F05E8 /* WordSearchGen.swift in Sources */ = {isa = PBXBuildFile; fileRef = D51FADC8B89EC838DFA34763 /* WordSearchGen.swift */; };
 		AECF4D7ECCBA52821DEF9245 /* MiniCrosswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48ECB25EC30712EA6D68675C /* MiniCrosswordView.swift */; };
@@ -38,6 +41,16 @@
 		F6C37DE8E1D7D82B27529FDA /* Misspell.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC6B7633C522D085A6CBE75C /* Misspell.swift */; };
 		FCD82BA9DF14188E9E78316F /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9278D536FC894D3AC9279177 /* Models.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		BDA917AD905472786E947D15 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 921A156C8E8ADF61F8FC2B11 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C0CAD56DEC81E3A73079DBE7;
+			remoteInfo = SpellIt;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		095345C544894A3BE37679A4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -55,14 +68,18 @@
 		66FA84A39E1484665F5574CF /* BalloonPopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BalloonPopView.swift; sourceTree = "<group>"; };
 		687C570A4F0D6BAC4F3F558B /* FlashSpellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlashSpellView.swift; sourceTree = "<group>"; };
 		7EC6BAD4AC8FC0AE653CF15C /* FixSentenceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FixSentenceView.swift; sourceTree = "<group>"; };
+		8DFFC484067A40234BB4A196 /* ImportListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportListView.swift; sourceTree = "<group>"; };
 		9149F2447F909AC734F89D9D /* Crossword.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Crossword.swift; sourceTree = "<group>"; };
 		9278D536FC894D3AC9279177 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		94094221538CE09B917C4875 /* ListImportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListImportTests.swift; sourceTree = "<group>"; };
 		97ADA9FA1AA74C83DF863D9E /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		A5752D388F31445819E3E133 /* WordData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordData.swift; sourceTree = "<group>"; };
+		B7E087990DE66DE15BFD3F17 /* ListImport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListImport.swift; sourceTree = "<group>"; };
 		B8E12795B46CAFB8DD0075A1 /* WordSearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordSearchView.swift; sourceTree = "<group>"; };
 		BC6B7633C522D085A6CBE75C /* Misspell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Misspell.swift; sourceTree = "<group>"; };
 		BECD6C050CF8A067AC982129 /* SpellItApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpellItApp.swift; sourceTree = "<group>"; };
 		C7583D6AE9E7193ACB08582E /* GameScaffold.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameScaffold.swift; sourceTree = "<group>"; };
+		CC640A471A116EDF3B133D10 /* SpellItTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SpellItTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		D51FADC8B89EC838DFA34763 /* WordSearchGen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordSearchGen.swift; sourceTree = "<group>"; };
 		D62ADD40DB4FAB20858376E3 /* RoundEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoundEngine.swift; sourceTree = "<group>"; };
 		E05ADFFCAD46969D621F35EA /* SeededRandom.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeededRandom.swift; sourceTree = "<group>"; };
@@ -99,6 +116,7 @@
 				5A9E1CA1932E9CB12294BE58 /* BankPickerView.swift */,
 				C7583D6AE9E7193ACB08582E /* GameScaffold.swift */,
 				97ADA9FA1AA74C83DF863D9E /* HomeView.swift */,
+				8DFFC484067A40234BB4A196 /* ImportListView.swift */,
 				3B5CB2E394C8F2449FB011A7 /* SettingsView.swift */,
 				FF830B535345DF51368BBA70 /* SpellingField.swift */,
 				22683E254A365DEA67E003B6 /* Games */,
@@ -110,8 +128,17 @@
 			isa = PBXGroup;
 			children = (
 				38568CA273F8EA3D30290192 /* SpellIt.app */,
+				CC640A471A116EDF3B133D10 /* SpellItTests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		65D8EAE18FB05CA556D96D90 /* SpellItTests */ = {
+			isa = PBXGroup;
+			children = (
+				94094221538CE09B917C4875 /* ListImportTests.swift */,
+			);
+			path = SpellItTests;
 			sourceTree = "<group>";
 		};
 		6EE5E7307C00DFE78F032329 /* SpellIt */ = {
@@ -133,6 +160,7 @@
 			isa = PBXGroup;
 			children = (
 				6EE5E7307C00DFE78F032329 /* SpellIt */,
+				65D8EAE18FB05CA556D96D90 /* SpellItTests */,
 				5C08ABA7E88C9AFC254EDD74 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -142,6 +170,7 @@
 			children = (
 				E634329A82F8ED38AB2D12C8 /* BankStore.swift */,
 				9149F2447F909AC734F89D9D /* Crossword.swift */,
+				B7E087990DE66DE15BFD3F17 /* ListImport.swift */,
 				BC6B7633C522D085A6CBE75C /* Misspell.swift */,
 				D62ADD40DB4FAB20858376E3 /* RoundEngine.swift */,
 				E05ADFFCAD46969D621F35EA /* SeededRandom.swift */,
@@ -162,6 +191,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		B891292F3334AE1B9C807854 /* SpellItTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C5BA10FA08CE97E463A4E51B /* Build configuration list for PBXNativeTarget "SpellItTests" */;
+			buildPhases = (
+				34526A329121FF55E40CDB5A /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B88DF649C7184AF3483E25DE /* PBXTargetDependency */,
+			);
+			name = SpellItTests;
+			packageProductDependencies = (
+			);
+			productName = SpellItTests;
+			productReference = CC640A471A116EDF3B133D10 /* SpellItTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		C0CAD56DEC81E3A73079DBE7 /* SpellIt */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 8116B7B0187C376289345AF2 /* Build configuration list for PBXNativeTarget "SpellIt" */;
@@ -189,6 +236,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					B891292F3334AE1B9C807854 = {
+						DevelopmentTeam = N888N8Y6N6;
+						ProvisioningStyle = Automatic;
+					};
 					C0CAD56DEC81E3A73079DBE7 = {
 						DevelopmentTeam = N888N8Y6N6;
 						ProvisioningStyle = Automatic;
@@ -210,6 +261,7 @@
 			projectRoot = "";
 			targets = (
 				C0CAD56DEC81E3A73079DBE7 /* SpellIt */,
+				B891292F3334AE1B9C807854 /* SpellItTests */,
 			);
 		};
 /* End PBXProject section */
@@ -227,6 +279,14 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		34526A329121FF55E40CDB5A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				93CB21D53A69C6C554C2E526 /* ListImportTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		5B76C75667E76CE863C03311 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -242,6 +302,8 @@
 				F30058E098E720E93B076C90 /* FlashSpellView.swift in Sources */,
 				6261052169568B04E86DFED6 /* GameScaffold.swift in Sources */,
 				6037283722BF56A9FDBBA56F /* HomeView.swift in Sources */,
+				77848ED303943945F51BD374 /* ImportListView.swift in Sources */,
+				20DDFD4B8720F23B174BF95B /* ListImport.swift in Sources */,
 				449DA5B357721A66801A0D1F /* ListenSpellView.swift in Sources */,
 				D591B6CD27213FC2F9DABDCC /* MemoryMatchView.swift in Sources */,
 				AECF4D7ECCBA52821DEF9245 /* MiniCrosswordView.swift in Sources */,
@@ -263,6 +325,14 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B88DF649C7184AF3483E25DE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C0CAD56DEC81E3A73079DBE7 /* SpellIt */;
+			targetProxy = BDA917AD905472786E947D15 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		0D504B2EDBE82490198D7C42 /* Release */ = {
@@ -346,6 +416,26 @@
 			};
 			name = Release;
 		};
+		41FAACB9F3E80EA2EB9FD43B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = N888N8Y6N6;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.skdaddle.spellit.tests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SpellIt.app/SpellIt";
+			};
+			name = Debug;
+		};
 		58A11407397EE34B9C71AE4D /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -409,6 +499,26 @@
 			};
 			name = Debug;
 		};
+		90CFA0645184179387801B9D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = N888N8Y6N6;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.skdaddle.spellit.tests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SpellIt.app/SpellIt";
+			};
+			name = Release;
+		};
 		FF2079EF16362626D6BCED10 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -451,6 +561,15 @@
 			buildConfigurations = (
 				FF2079EF16362626D6BCED10 /* Debug */,
 				0D504B2EDBE82490198D7C42 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C5BA10FA08CE97E463A4E51B /* Build configuration list for PBXNativeTarget "SpellItTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				41FAACB9F3E80EA2EB9FD43B /* Debug */,
+				90CFA0645184179387801B9D /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
