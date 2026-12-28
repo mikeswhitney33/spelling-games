@@ -163,7 +163,8 @@ private struct GameTile: View {
             .padding(.bottom, 12)
         }
         .background(Color.white)
-        .clipShape(shape)
+        // Kept inside the outline, so no white shows between it and the shadow.
+        .clipShape(shape.inset(by: 1))
         .overlay(shape.strokeBorder(Color.ink, lineWidth: 2.5))
         .background(shape.fill(Color.ink).offset(y: 4))
         .contentShape(shape)

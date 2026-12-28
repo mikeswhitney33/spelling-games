@@ -128,18 +128,18 @@ private class PicturePen(private val scope: DrawScope, private val measurer: Tex
 
     private fun speaker() {
         val horn = Path().apply {
-            moveTo(34f, 28f)
-            lineTo(34f, 48f)
-            lineTo(47f, 48f)
-            lineTo(64f, 62f)
-            lineTo(64f, 14f)
-            lineTo(47f, 28f)
+            moveTo(30f, 28f)
+            lineTo(30f, 48f)
+            lineTo(43f, 48f)
+            lineTo(60f, 62f)
+            lineTo(60f, 14f)
+            lineTo(43f, 28f)
             close()
         }
         outlined(horn, Color.White)
         for (radius in listOf(14f, 27f, 39f)) {
             line(color = Color(0xFF3F74B0), width = 3.5f) {
-                arcTo(Rect(Offset(65f, 38f), radius), -44.5f, 89f, forceMoveTo = true)
+                arcTo(Rect(Offset(61f, 38f), radius), -44.5f, 89f, forceMoveTo = true)
             }
         }
     }
@@ -169,13 +169,13 @@ private class PicturePen(private val scope: DrawScope, private val measurer: Tex
     }
 
     private fun sentence() {
-        text("I", 20f, 36.5f, 19)
-        text("liek", 50f, 36.5f, 19)
-        text("pie", 89f, 36.5f, 19)
+        text("I", 25f, 36.5f, 19)
+        text("liek", 55f, 36.5f, 19)
+        text("pie", 94f, 36.5f, 19)
         line(color = Color(0xFFC4432F), width = 3f) {
-            moveTo(32f, 53f)
+            moveTo(37f, 53f)
             listOf(-5f, 5f, -5f, 5f).forEachIndexed { index, bend ->
-                val x = 32f + index * 9f
+                val x = 37f + index * 9f
                 cubicTo(x + 3f, 53f + bend, x + 6f, 53f + bend, x + 9f, 53f)
             }
         }
@@ -200,12 +200,12 @@ private class PicturePen(private val scope: DrawScope, private val measurer: Tex
     }
 
     private fun wordSearch() {
-        box(19f, 28f, 58f, 21f, 10.5f, fill = Color(0xFFD3B9E8))
+        box(23f, 28f, 55f, 21f, 10.5f, fill = Color(0xFFD3B9E8))
         listOf("mosru", "catbe", "pligu").forEachIndexed { row, letters ->
             letters.forEachIndexed { column, letter ->
                 val found = row == 1 && column < 3
                 text(
-                    letter.toString(), 30f + column * 18f, 16f + row * 22.5f, 15,
+                    letter.toString(), 33f + column * 18f, 16f + row * 22.5f, 15,
                     alpha = if (found) 1f else 0.62f,
                 )
             }
@@ -213,19 +213,19 @@ private class PicturePen(private val scope: DrawScope, private val measurer: Tex
     }
 
     private fun memoryCards() {
-        turned(-6f, 44f, 36f) {
-            box(26f, 9f, 37f, 54f, 7f, fill = Palette.Sky)
-            text("?", 44.5f, 36f, 24, color = Color.White)
+        turned(-6f, 41f, 36f) {
+            box(23f, 9f, 37f, 54f, 7f, fill = Palette.Sky)
+            text("?", 41.5f, 36f, 24, color = Color.White)
         }
-        turned(6f, 88f, 38f) {
-            box(68f, 11f, 40f, 54f, 7f)
-            text("cat", 88f, 38f, 16)
+        turned(6f, 89f, 38f) {
+            box(69f, 11f, 40f, 54f, 7f)
+            text("cat", 89f, 38f, 16)
         }
     }
 
     private fun balloons() {
-        balloon(32f, 8f, Palette.Coral)
-        balloon(66f, 4f, Palette.Sun)
+        balloon(28f, 8f, Palette.Coral)
+        balloon(61f, 4f, Palette.Sun)
         // The third one just popped.
         line {
             moveTo(100f, 44f)

@@ -91,15 +91,15 @@ private struct PicturePen {
     private func speaker() {
         var horn = Path()
         horn.addLines([
-            CGPoint(x: 34, y: 28), CGPoint(x: 34, y: 48), CGPoint(x: 47, y: 48),
-            CGPoint(x: 64, y: 62), CGPoint(x: 64, y: 14), CGPoint(x: 47, y: 28),
+            CGPoint(x: 30, y: 28), CGPoint(x: 30, y: 48), CGPoint(x: 43, y: 48),
+            CGPoint(x: 60, y: 62), CGPoint(x: 60, y: 14), CGPoint(x: 43, y: 28),
         ])
         horn.closeSubpath()
         outlined(horn, fill: .white)
         for radius in [14, 27, 39] as [CGFloat] {
             var wave = Path()
             wave.addArc(
-                center: CGPoint(x: 65, y: 38), radius: radius,
+                center: CGPoint(x: 61, y: 38), radius: radius,
                 startAngle: .degrees(-44.5), endAngle: .degrees(44.5), clockwise: false
             )
             stroke(wave, color: Color(hex: 0x3F74B0), width: 3.5)
@@ -132,13 +132,13 @@ private struct PicturePen {
     }
 
     private func sentence() {
-        text("I", x: 20, y: 36.5, size: 19)
-        text("liek", x: 50, y: 36.5, size: 19)
-        text("pie", x: 89, y: 36.5, size: 19)
+        text("I", x: 25, y: 36.5, size: 19)
+        text("liek", x: 55, y: 36.5, size: 19)
+        text("pie", x: 94, y: 36.5, size: 19)
         line(color: Color(hex: 0xC4432F), width: 3) {
-            $0.move(to: CGPoint(x: 32, y: 53))
+            $0.move(to: CGPoint(x: 37, y: 53))
             for (index, bend) in ([-5, 5, -5, 5] as [CGFloat]).enumerated() {
-                let x = 32 + CGFloat(index) * 9
+                let x = 37 + CGFloat(index) * 9
                 $0.addCurve(
                     to: CGPoint(x: x + 9, y: 53),
                     control1: CGPoint(x: x + 3, y: 53 + bend), control2: CGPoint(x: x + 6, y: 53 + bend)
@@ -165,12 +165,12 @@ private struct PicturePen {
     }
 
     private func wordSearch() {
-        box(x: 19, y: 28, width: 58, height: 21, radius: 10.5, fill: Color(hex: 0xD3B9E8))
+        box(x: 23, y: 28, width: 55, height: 21, radius: 10.5, fill: Color(hex: 0xD3B9E8))
         for (row, letters) in ["mosru", "catbe", "pligu"].enumerated() {
             for (column, letter) in letters.enumerated() {
                 let found = row == 1 && column < 3
                 text(
-                    String(letter), x: 30 + CGFloat(column) * 18, y: 16 + CGFloat(row) * 22.5,
+                    String(letter), x: 33 + CGFloat(column) * 18, y: 16 + CGFloat(row) * 22.5,
                     size: 15, opacity: found ? 1 : 0.62
                 )
             }
@@ -178,17 +178,17 @@ private struct PicturePen {
     }
 
     private func memoryCards() {
-        let faceDown = turned(-6, x: 44, y: 36)
-        faceDown.box(x: 26, y: 9, width: 37, height: 54, radius: 7, fill: .sky)
-        faceDown.text("?", x: 44.5, y: 36, size: 24, color: .white)
-        let faceUp = turned(6, x: 88, y: 38)
-        faceUp.box(x: 68, y: 11, width: 40, height: 54, radius: 7)
-        faceUp.text("cat", x: 88, y: 38, size: 16)
+        let faceDown = turned(-6, x: 41, y: 36)
+        faceDown.box(x: 23, y: 9, width: 37, height: 54, radius: 7, fill: .sky)
+        faceDown.text("?", x: 41.5, y: 36, size: 24, color: .white)
+        let faceUp = turned(6, x: 89, y: 38)
+        faceUp.box(x: 69, y: 11, width: 40, height: 54, radius: 7)
+        faceUp.text("cat", x: 89, y: 38, size: 16)
     }
 
     private func balloons() {
-        balloon(x: 32, y: 8, fill: .coral)
-        balloon(x: 66, y: 4, fill: .sun)
+        balloon(x: 28, y: 8, fill: .coral)
+        balloon(x: 61, y: 4, fill: .sun)
         // The third one just popped.
         line {
             $0.move(to: CGPoint(x: 100, y: 44))

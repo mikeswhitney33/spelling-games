@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -193,14 +192,16 @@ private fun GameTile(
         Column(
             Modifier
                 .fillMaxSize()
-                .clip(shape)
+                .border(2.5.dp, Palette.Ink, shape)
+                // Kept inside the outline, so no white shows between it and the shadow.
+                .padding(1.dp)
+                .clip(RoundedCornerShape(17.dp))
                 .background(Color.White)
                 .clickable(
                     interactionSource = interaction,
                     indication = ripple(),
                     onClick = onClick,
-                )
-                .border(2.5.dp, Palette.Ink, shape),
+                ),
         ) {
             Box(
                 Modifier
