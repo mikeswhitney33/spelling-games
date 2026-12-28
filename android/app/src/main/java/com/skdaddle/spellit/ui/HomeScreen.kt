@@ -213,7 +213,7 @@ private fun GameTile(
                     .background(game.accentSoft),
                 contentAlignment = Alignment.Center,
             ) {
-                GamePicture(game)
+                GamePicture(game, Modifier.padding(horizontal = 8.dp))
             }
             Box(
                 Modifier
@@ -226,7 +226,7 @@ private fun GameTile(
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 OneLineText(game.title, 16, 13, FontWeight.Bold, Palette.Ink)
-                OneLineText(game.tagline, 13, 11, FontWeight.Medium, Palette.CaptionInk)
+                OneLineText(game.tagline, 13, 10, FontWeight.Medium, Palette.CaptionInk)
             }
         }
     }

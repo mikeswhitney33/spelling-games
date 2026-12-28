@@ -152,6 +152,7 @@ private struct GameTile: View {
         let shape = RoundedRectangle(cornerRadius: 18)
         VStack(spacing: 0) {
             GamePicture(game: game)
+                .padding(.horizontal, 8)
                 .frame(maxWidth: .infinity)
                 .frame(height: 96)
                 .background(game.accentSoft)
