@@ -15,6 +15,8 @@ extension Color {
     static let paper = Color(hex: 0xFDFBF2)
     static let ink = Color(hex: 0x31435C)
     static let mutedInk = Color(hex: 0x6E7B90)
+    /// Darker than mutedInk, for small text on white.
+    static let captionInk = Color(hex: 0x5A677D)
     static let softBorder = Color(hex: 0xC3CCDA)
     static let secondaryBg = Color(hex: 0xF5F1E3)
 

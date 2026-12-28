@@ -20,67 +20,54 @@ enum class Game(
     val id: String,
     val title: String,
     val tagline: String,
-    val blurb: String,
     val instructions: String,
 ) {
     DAILY_BEE(
-        "dailyBee", "Daily Bee", "One round a day",
-        "A fresh ten-word challenge every day, mixing all the games. Come back tomorrow to grow your streak!",
+        "dailyBee", "Daily Bee", "10 new words a day",
         "Ten words, a mix of every challenge — one fresh round each day.",
     ),
     WORD_SCRAMBLE(
-        "wordScramble", "Word Scramble", "Untangle the tiles",
-        "The letters got all mixed up! Tap the tiles to put the word back together.",
+        "wordScramble", "Word Scramble", "Unmix the letters",
         "Tap the tiles in the right order to unscramble the word.",
     ),
     MISSING_LETTERS(
         "missingLetters", "Missing Letters", "Fill in the gaps",
-        "Some letters ran away. Pick the right ones to finish the word.",
         "Some letters are missing. Tap letters from the bank to finish the word.",
     ),
     LISTEN_AND_SPELL(
         "listenAndSpell", "Listen & Spell", "Hear it, spell it",
-        "Press play, listen closely, and type the whole word all by yourself.",
         "Press the speaker, listen closely, then type the word you hear.",
     ),
     SPOT_THE_WORD(
         "spotTheWord", "Spot the Word", "Find the real one",
-        "One spelling is right and three are fakes. Can you spot the real word?",
         "Read the clue, then tap the one spelling that's really right.",
     ),
     FLASH_SPELL(
-        "flashSpell", "Flash Spell", "Look, remember, spell",
-        "The word flashes on screen, then hides. Spell it from memory!",
+        "flashSpell", "Flash Spell", "See it, then spell it",
         "Look closely while the word is showing — then spell it from memory.",
     ),
     FIX_THE_SENTENCE(
         "fixTheSentence", "Fix the Sentence", "Find it, fix it",
-        "One word in the sentence is spelled wrong. Hunt it down, then type the fix!",
         "One word is spelled wrong. Tap it, then type the correct spelling.",
     ),
     ENDING_MACHINE(
-        "endingMachine", "Ending Machine", "Word math",
-        "Feed a word and an ending into the machine. Watch out — some letters double, drop, or change!",
+        "endingMachine", "Ending Machine", "Add -ing, -ed and more",
         "Add the ending to the word — watch for letters that double, drop, or change!",
     ),
     MINI_CROSSWORD(
         "miniCrossword", "Mini Crossword", "Five words, one grid",
-        "A tiny crossword made from your spelling words. Use the clues to fill the grid!",
         "Use the clues to fill the grid — words cross and share letters.",
     ),
     WORD_SEARCH(
-        "wordSearch", "Word Search", "Hidden word hunt",
-        "Your spelling words are hiding in a grid of letters. Tap the first and last letter to catch one!",
+        "wordSearch", "Word Search", "Find the hidden words",
         "Tap the first letter of a hidden word, then its last letter.",
     ),
     MEMORY_MATCH(
-        "memoryMatch", "Memory Match", "Flip and remember",
-        "Flip two cards at a time to pair each word with what it means. Fewer flips, more stars!",
+        "memoryMatch", "Memory Match", "Pair word and meaning",
         "Flip two cards at a time to match each word with its clue.",
     ),
     BALLOON_POP(
         "balloonPop", "Balloon Pop", "Save the balloons",
-        "Guess letters one at a time — every miss pops a balloon. Spell the word before they're all gone!",
         "Pick letters to spell the hidden word — every wrong guess pops a balloon.",
     );
 

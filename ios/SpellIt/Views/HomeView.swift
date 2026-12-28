@@ -72,45 +72,12 @@ struct HomeView: View {
     }
 
     private var gamesGrid: some View {
-        LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+        LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)], spacing: 18) {
             ForEach(Game.allCases) { game in
                 NavigationLink(value: game) {
-                    VStack(alignment: .leading, spacing: 8) {
-                        ZStack {
-                            RoundedRectangle(cornerRadius: 12).fill(Color.ink).offset(y: 3)
-                            RoundedRectangle(cornerRadius: 12)
-                                .fill(game.accentSoft)
-                                .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Color.ink, lineWidth: 2.5))
-                            Image(systemName: game.symbol)
-                                .font(.system(size: 19))
-                                .foregroundStyle(Color.ink)
-                        }
-                        .frame(width: 44, height: 44)
-                        Text(game.title)
-                            .font(.heading(17, weight: .semibold))
-                            .foregroundStyle(Color.ink)
-                        Text(game.tagline)
-                            .font(.heading(12, weight: .medium))
-                            .foregroundStyle(game.accent)
-                        Text(game.blurb)
-                            .font(.system(size: 12))
-                            .foregroundStyle(Color.mutedInk)
-                            .lineLimit(3)
-                    }
-                    .padding(12)
-                    .frame(maxWidth: .infinity, minHeight: 168, alignment: .topLeading)
-                    .background(
-                        RoundedRectangle(cornerRadius: 16)
-                            .fill(Color.white)
-                            .shadow(color: Color.ink.opacity(0.08), radius: 5, y: 3)
-                    )
-                    .overlay(alignment: .top) {
-                        UnevenRoundedRectangle(topLeadingRadius: 16, topTrailingRadius: 16)
-                            .fill(game.accent)
-                            .frame(height: 6)
-                    }
+                    GameTile(game: game)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(PressStyle())
             }
         }
     }
@@ -165,6 +132,41 @@ struct HomeView: View {
         case .memoryMatch: MemoryMatchView()
         case .balloonPop: BalloonPopView()
         }
+    }
+}
+
+/// A game on the home screen: a picture of how it plays, its name, one line.
+private struct GameTile: View {
+    var game: Game
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: 18)
+        VStack(spacing: 0) {
+            GamePicture(game: game)
+                .frame(maxWidth: .infinity)
+                .frame(height: 96)
+                .background(game.accentSoft)
+            Rectangle().fill(Color.ink).frame(height: 2.5)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(game.title)
+                    .font(.heading(17, weight: .bold))
+                    .foregroundStyle(Color.ink)
+                Text(game.tagline)
+                    .font(.heading(13, weight: .medium))
+                    .foregroundStyle(Color.captionInk)
+            }
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 12)
+            .padding(.top, 9)
+            .padding(.bottom, 12)
+        }
+        .background(Color.white)
+        .clipShape(shape)
+        .overlay(shape.strokeBorder(Color.ink, lineWidth: 2.5))
+        .background(shape.fill(Color.ink).offset(y: 4))
+        .contentShape(shape)
     }
 }
 

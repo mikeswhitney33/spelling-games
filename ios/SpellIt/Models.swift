@@ -111,47 +111,18 @@ enum Game: String, CaseIterable, Identifiable {
 
     var tagline: String {
         switch self {
-        case .dailyBee: "One round a day"
-        case .wordScramble: "Untangle the tiles"
+        case .dailyBee: "10 new words a day"
+        case .wordScramble: "Unmix the letters"
         case .missingLetters: "Fill in the gaps"
         case .listenAndSpell: "Hear it, spell it"
         case .spotTheWord: "Find the real one"
-        case .flashSpell: "Look, remember, spell"
+        case .flashSpell: "See it, then spell it"
         case .fixTheSentence: "Find it, fix it"
-        case .endingMachine: "Word math"
+        case .endingMachine: "Add -ing, -ed and more"
         case .miniCrossword: "Five words, one grid"
-        case .wordSearch: "Hidden word hunt"
-        case .memoryMatch: "Flip and remember"
+        case .wordSearch: "Find the hidden words"
+        case .memoryMatch: "Pair word and meaning"
         case .balloonPop: "Save the balloons"
-        }
-    }
-
-    var blurb: String {
-        switch self {
-        case .dailyBee:
-            "A fresh ten-word challenge every day, mixing all the games. Come back tomorrow to grow your streak!"
-        case .wordScramble:
-            "The letters got all mixed up! Tap the tiles to put the word back together."
-        case .missingLetters:
-            "Some letters ran away. Pick the right ones to finish the word."
-        case .listenAndSpell:
-            "Press play, listen closely, and type the whole word all by yourself."
-        case .spotTheWord:
-            "One spelling is right and three are fakes. Can you spot the real word?"
-        case .flashSpell:
-            "The word flashes on screen, then hides. Spell it from memory!"
-        case .fixTheSentence:
-            "One word in the sentence is spelled wrong. Hunt it down, then type the fix!"
-        case .endingMachine:
-            "Feed a word and an ending into the machine. Watch out — some letters double, drop, or change!"
-        case .miniCrossword:
-            "A tiny crossword made from your spelling words. Use the clues to fill the grid!"
-        case .wordSearch:
-            "Your spelling words are hiding in a grid of letters. Tap the first and last letter to catch one!"
-        case .memoryMatch:
-            "Flip two cards at a time to pair each word with what it means. Fewer flips, more stars!"
-        case .balloonPop:
-            "Guess letters one at a time — every miss pops a balloon. Spell the word before they're all gone!"
         }
     }
 
