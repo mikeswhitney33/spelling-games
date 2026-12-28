@@ -46,6 +46,8 @@ object Palette {
     val Paper = Color(0xFFFDFBF2)
     val Ink = Color(0xFF31435C)
     val MutedInk = Color(0xFF6E7B90)
+    /** Darker than MutedInk, for small text on white. */
+    val CaptionInk = Color(0xFF5A677D)
     val SoftBorder = Color(0xFFC3CCDA)
     val SecondaryBg = Color(0xFFF5F1E3)
 
