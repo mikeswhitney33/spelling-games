@@ -52,11 +52,11 @@ struct HomeView: View {
 
     private var hero: some View {
         VStack(spacing: 14) {
-            FlowLayout(spacing: 5) {
-                ForEach(Array(Self.heroTiles.enumerated()), id: \.offset) { _, tile in
-                    TileView(letter: tile.letter, size: .sm, fill: tile.color)
-                        .rotationEffect(.degrees(tile.tilt))
-                }
+            // Always one row: the tiles get smaller on narrow phones.
+            ViewThatFits(in: .horizontal) {
+                heroRow(size: .sm)
+                heroRow(size: TileSize(side: 37))
+                heroRow(size: TileSize(side: 31))
             }
             .accessibilityHidden(true)
             Text("Practice that feels like recess.")
@@ -69,6 +69,15 @@ struct HomeView: View {
                 .multilineTextAlignment(.center)
         }
         .padding(.top, 12)
+    }
+
+    private func heroRow(size: TileSize) -> some View {
+        HStack(spacing: 5) {
+            ForEach(Array(Self.heroTiles.enumerated()), id: \.offset) { _, tile in
+                TileView(letter: tile.letter, size: size, fill: tile.color)
+                    .rotationEffect(.degrees(tile.tilt))
+            }
+        }
     }
 
     private var gamesGrid: some View {

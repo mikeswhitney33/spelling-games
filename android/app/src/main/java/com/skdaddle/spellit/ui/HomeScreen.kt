@@ -9,9 +9,8 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -24,6 +23,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Settings
@@ -39,6 +40,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
@@ -53,7 +55,6 @@ private val heroTiles = listOf(
     Triple("N", Palette.CoralSoft, -3f), Triple("G", Palette.LeafSoft, 6f),
 )
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun HomeScreen(
     onOpenGame: (Game) -> Unit,
@@ -80,17 +81,19 @@ fun HomeScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(5.dp),
-                verticalArrangement = Arrangement.spacedBy(5.dp),
-            ) {
-                for ((letter, color, tilt) in heroTiles) {
-                    Tile(
-                        letter = letter,
-                        size = TileSize.SM,
-                        fill = color,
-                        modifier = Modifier.rotate(tilt),
-                    )
+            // Always one row: the tiles get smaller on narrow phones.
+            BoxWithConstraints {
+                val gap = 5.dp
+                val side = minOf(TileSize.SM.side, (maxWidth - gap * (heroTiles.size - 1)) / heroTiles.size)
+                Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
+                    for ((letter, color, tilt) in heroTiles) {
+                        Tile(
+                            letter = letter,
+                            size = TileSize.of(side),
+                            fill = color,
+                            modifier = Modifier.rotate(tilt),
+                        )
+                    }
                 }
             }
             Text(
@@ -222,13 +225,24 @@ private fun GameTile(
                 Modifier.padding(start = 12.dp, end = 12.dp, top = 9.dp, bottom = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
-                Text(game.title, style = headingStyle(16, FontWeight.Bold), color = Palette.Ink)
-                Text(
-                    game.tagline,
-                    style = headingStyle(13, FontWeight.Medium),
-                    color = Palette.CaptionInk,
-                )
+                OneLineText(game.title, 16, 13, FontWeight.Bold, Palette.Ink)
+                OneLineText(game.tagline, 13, 11, FontWeight.Medium, Palette.CaptionInk)
             }
         }
     }
+}
+
+/**
+ * One line that follows the system text size as far as it fits, then shrinks
+ * instead of wrapping. [minSize] is the smallest it gets, whatever that setting.
+ */
+@Composable
+private fun OneLineText(text: String, size: Int, minSize: Int, weight: FontWeight, color: Color) {
+    val floor = minOf(minSize / LocalDensity.current.fontScale, size.toFloat())
+    BasicText(
+        text,
+        style = headingStyle(size, weight).copy(color = color),
+        maxLines = 1,
+        autoSize = TextAutoSize.StepBased(minFontSize = floor.sp, maxFontSize = size.sp),
+    )
 }
